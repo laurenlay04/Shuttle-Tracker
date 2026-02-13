@@ -23,10 +23,7 @@ We're hoping to make it easier for students to use the bus system and get to the
 
 
 ## General Information
-- Provide general information about your project here.
-- What problem does it (intend to) solve?
-- What is the purpose of your project?
-- Why did you undertake it?
+![Scheme](https://docs.gato.txst.edu/733242/w/2000/YOGLUbEZaKGQ/bobcatshuttle.jpg)
 <!-- You don't have to answer all the questions - just the ones relevant to your project. -->
 
 
@@ -37,10 +34,10 @@ We're hoping to make it easier for students to use the bus system and get to the
 
 
 ## Features
-List the ready features here:
-- Awesome feature 1
-- Awesome feature 2
-- Awesome feature 3
+- San Marcos Map
+- Show Bus routes
+- Show Bus stops as markers
+- Test Flight link for others to use app
 
 
 ## Screenshots
