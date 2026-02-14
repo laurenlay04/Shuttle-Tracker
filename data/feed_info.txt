@@ -1,0 +1,2 @@
+"feed_publisher_name","feed_publisher_url","feed_lang","feed_start_date","feed_end_date","feed_version","default_lang","feed_contact_email","feed_contact_url"
+"Texas State University","https://www.shuttle.txst.edu/","en","20260119","20260504","1","en","shuttle@txstate.edu","https://www.shuttle.txst.edu/contact.html"
