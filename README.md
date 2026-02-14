@@ -31,13 +31,34 @@ We're hoping to make it easier for students to use the bus system and get to the
 - Swift
 - Passio GO API
 - Apple Test Flight
+- OpenTripPlanner 2
 
 
 ## Features
 - San Marcos Map
 - Show Bus routes
 - Show Bus stops as markers
+- Route planning page
+- Directions to follow your route
 - Test Flight link for others to use app
+
+#### User Stories:
+
+- As a TxState student, I want to view a live map with shuttle routes and stops so that I can visualize where my bus is and where it is going.
+
+- As a TxState student, I want the app to open quickly and load route data without lag so that I can access information when I’m in a rush.
+
+- As a TxState student, I want an easily accessible iPhone app so that I can quickly check shuttle routes on the go.
+
+- As a TxState student, I want to see different transportation options (Shuttle, City Bus) so that I can choose the fastest or most convenient way to get to campus.
+
+- As a student, I want to know ahead of time if I need to leave early to get to my destination.
+
+- As a TxState student, I want the app to be clean, aesthetically pleasing, and simple so that it is easy to use without confusion.
+
+- As a TxState student, I want to receive real-time arrival notifications so that I know exactly when to leave for my shuttle stop.
+
+- As a TxState student, I want to save my favorite routes and stops so that I can quickly access them daily.
 
 
 ## Screenshots
