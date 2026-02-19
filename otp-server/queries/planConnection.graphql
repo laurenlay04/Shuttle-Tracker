@@ -1,0 +1,53 @@
+{
+  planConnection(
+    origin: {
+      location: {
+        coordinate: {
+          latitude: 29.890191
+          longitude: -97.941246
+        }
+      }
+    }
+    destination: {
+      location: {
+        coordinate: {
+          latitude: 29.890971
+          longitude: -97.952682
+        }
+      }
+    }
+    first: 5
+    searchWindow: "PT2H"
+  ) {
+    edges {
+      node {
+        start
+        end
+        numberOfTransfers
+        walkDistance
+        legs {
+          mode
+          from {
+            name
+            lat
+            lon
+          }
+          to {
+            name
+            lat
+            lon
+          }
+          route {
+            shortName
+            longName
+            color
+          }
+          legGeometry {
+            points
+            length
+          }
+        }
+      }
+    }
+  }
+}
