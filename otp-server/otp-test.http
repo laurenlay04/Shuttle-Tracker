@@ -1,18 +1,20 @@
-// Intrustcions:
+// Instructions: 
 // To use this built in HTTP client for running GraphQl queries, you must have REST Client
 // extension installed in your VS Code. You can install it from the Extensions Marketplace.
 // You must also have your OTP server running locally on port 8080 for this to work. You can change the URL 
 // if your server is running on a different port or host. Once those steps are met, simply copy and paste the query 
 // you want to test into the body of the request and click "Send Request", located right above the POST.
 
-// The response will be displayed in a new pane in VS Code. Feel free to modify the query as needed to test different aspects 
-// of your OTP server's GraphQL API. No need to push changes onto BitBucket this is strictly for local testing 
-// and development purposes. Happy querying! - Lauren Lay
+// The response will be displayed in a new pane in VS Code. No need to push changes onto BitBucket this is strictly for local testing 
+// and development purposes.
 
+// Replace The query with the one you want to test, queries can be found in the queryTests.txt file.
+// you can also write your own queries to test specific functionality of your OTP server.
+// Just make sure to follow the GraphQL syntax and structure for your queries Must be in JSON format.
+// Happy querying! - Lauren Lay
 POST http://localhost:8080/otp/routers/default/index/graphql
 Content-Type: application/json
 
-  {
-  // Replace The query with the one you want to test
+ {
   "query": "{ routes { shortName longName } }" 
  }
