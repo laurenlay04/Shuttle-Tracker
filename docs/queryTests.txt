@@ -1,0 +1,3 @@
+Hello this text file is for finding useful querys to test in GraphQL. 
+This sheet is a reference paper in using the otp-test.http file. That file can be found
+in otp-server\data\otp-test.http.
