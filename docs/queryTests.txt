@@ -1,3 +1,31 @@
 Hello this text file is for finding useful querys to test in GraphQL. 
 This sheet is a reference paper in using the otp-test.http file. That file can be found
 in otp-server\data\otp-test.http.
+
+1.
+Get Number and name of all buses:
+
+ {
+  "query": "{ routes { shortName longName } }" 
+ }
+
+
+2.
+    Get all scheduled trips for the Texas State shuttle system, including route info, schedule/service IDs,
+     and accessibility options. Each entry represents a single trip that a shuttle bus will run on a specific day.
+     (Over 24,000 lines of JSON data)
+
+{
+  "query": "query { routes { id shortName longName desc type url color textColor } trips { id gtfsId route { id shortName longName } serviceId blockId shapeId wheelchairAccessible bikesAllowed } stops { id code name desc lat lon locationType parentStation { id name } } }"
+}
+
+
+3.
+Route Planning with Coordinates: (replace Replace {{FROM_COORDINATES}} with something like "29.8881,-97.9414"
+
+Replace {{TO_COORDINATES}} with something like "29.8900,-97.9450"  Replace {{DATE}} with "2026-02-18"
+Replace {{TIME}} with "08:00:00"   Replace {{NUM_ITINERARIES}} with a number like 1 )
+
+{
+  "query": "query { plan(fromPlace: \"{{FROM_COORDINATES}}\", toPlace: \"{{TO_COORDINATES}}\", date: \"{{DATE}}\", time: \"{{TIME}}\", numItineraries: {{NUM_ITINERARIES}}) { itineraries { legs { mode from { name } to { name } trip { id route { shortName longName } } } } } }"
+}

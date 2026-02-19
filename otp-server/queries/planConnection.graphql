@@ -1,0 +1,76 @@
+# planConnection.graphql
+# -------------------------------------------------------
+# Route planning query for TXST Bobcat Shuttle
+# Used by: Trip planner screen
+# Server: http://localhost:8080/graphiql
+#
+# USAGE:
+#   Replace origin/destination coordinates with the user's
+#   selected start and end stop from the stops list.
+#   Copy & Paste into the server any changes do locally not remotely
+# VARIABLES TO SWAP:
+#   origin latitude/longitude    → user's selected start stop
+#   destination latitude/longitude → user's selected end stop
+#   first: 5                     → number of itineraries to return
+#
+# NOTES FOR FRONTEND DEVELOPMENT:
+#   - legs can be WALK or BUS — always check mode before rendering
+#   - route is null on WALK legs, never try to read route.shortName on a walk leg
+#   - legGeometry.points is an encoded polyline (Google format) — use a
+#     polyline decoder (I will be writing the polyline decoder soon, it is a day 7 task for me)
+#   - color field has no # prefix, add it yourself e.g. "#" + route.color
+#   - all times are in CST (America/Chicago)
+# -------------------------------------------------------
+{
+  planConnection(
+    origin: {
+      location: {
+        coordinate: {
+          latitude: 29.890191           
+          longitude: -97.941246
+        }
+      }
+    }
+    destination: {
+      location: {
+        coordinate: {
+          latitude: 29.890971
+          longitude: -97.952682
+        }
+      }
+    }
+    first: 5
+    searchWindow: "PT2H"
+  ) {
+    edges {
+      node {
+        start
+        end
+        numberOfTransfers
+        walkDistance
+        legs {
+          mode
+          from {
+            name
+            lat
+            lon
+          }
+          to {
+            name
+            lat
+            lon
+          }
+          route {
+            shortName
+            longName
+            color
+          }
+          legGeometry {
+            points
+            length
+          }
+        }
+      }
+    }
+  }
+}
