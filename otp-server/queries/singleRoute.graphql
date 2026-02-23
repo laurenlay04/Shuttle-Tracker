@@ -1,0 +1,36 @@
+# singleRoute.graphql
+# -------------------------------------------------------
+# Server: http://localhost:8080/graphiql
+# Detailed view for one route — stops + active buses
+# Only fires when user taps a specific route
+# Pass the route id as a variable e.g. "BobcatShuttle:rt15-68"
+# Frequency: On Demand(when user selects route)
+# Use for Route detail view
+
+query SingleRoute($routeId: String!) {
+  route(id: $routeId) {
+    shortName
+    longName
+    color
+    patterns {
+      name
+      stops {
+        name  # stop name from GTFS
+        lat
+        lon
+      }
+      vehiclePositions {
+        vehicleId
+        label
+        lat
+        lon
+        heading
+        speed         # may be null — hardware doesn't always report
+        lastUpdated   # timestamp of last GPS ping
+        stopRelationship {
+          status  # "IN_TRANSIT_TO" or "STOPPED_AT"
+        }
+      }
+    }
+  }
+}
