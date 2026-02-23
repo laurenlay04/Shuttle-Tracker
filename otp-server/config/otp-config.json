@@ -1,0 +1,6 @@
+{
+  "otpFeatures": {
+    "graphQL": true,
+    "apiTransitSearch": true
+  }
+}
