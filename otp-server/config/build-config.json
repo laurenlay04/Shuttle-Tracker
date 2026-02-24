@@ -1,0 +1,7 @@
+{
+  "transitServiceStart": "2026-01-01",
+  "transitServiceEnd": "2027-01-01",
+  "osmDefaults": {
+    "defaultSpeed": 5.0
+  }
+}

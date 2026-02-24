@@ -1,0 +1,23 @@
+# all-vehiclePositions.graphql
+# -------------------------------------------------------
+# All live vehicle positions for TXST Bobcat Shuttle
+# Server: http://localhost:8080/graphiql
+# Returns all active buses across every route
+# Poll every 10 seconds on the live map screen
+# vehiclePositions returns [] if GTFS-RT not configured (contact John) or shuttles aren't running
+# Used for Main live map view
+{
+  routes {
+    shortName
+    color
+    patterns {
+      vehiclePositions {
+        vehicleId
+        label
+        lat
+        lon
+        heading
+      }
+    }
+  }
+}
