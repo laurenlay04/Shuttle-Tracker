@@ -9,21 +9,26 @@ import SwiftUI
 
 struct SearchResultRow: View {
     let title: String
+    let subtitle: String
 
     var body: some View {
-        HStack {
+        HStack(alignment: .top, spacing: 12) {
             Image(systemName: "mappin.circle.fill")
                 .foregroundColor(.blue)
                 .font(.title3)
+                .padding(.top, 2)
 
-            Text(title)
-                .font(.body)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.body)
+                    .fontWeight(.bold)
+
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundColor(.gray)
+            }
 
             Spacer()
-
-            Image(systemName: "chevron.right")
-                .foregroundColor(.gray)
-                .font(.caption)
         }
         .padding(.vertical, 12)
         .padding(.horizontal, 16)
@@ -34,8 +39,8 @@ struct SearchResultRow: View {
 
 #Preview {
     VStack {
-        SearchResultRow(title: "Downtown Station")
-        SearchResultRow(title: "Central Library")
-        SearchResultRow(title: "University Campus")
+        SearchResultRow(title: "Downtown Station", subtitle: "123 Main St, Downtown")
+        SearchResultRow(title: "Central Library", subtitle: "456 Library Ave, City Center")
+        SearchResultRow(title: "University Campus", subtitle: "789 College Rd, University District")
     }
 }
