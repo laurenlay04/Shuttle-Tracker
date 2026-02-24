@@ -7,6 +7,12 @@
 
 import SwiftUI
 
+struct MockDestination: Identifiable, Hashable {
+    let id = UUID()
+    let name: String
+    let address: String
+}
+
 struct DestinationSearchView: View {
     @State private var searchText: String = ""
     @FocusState private var isSearchFieldFocused: Bool
@@ -14,11 +20,11 @@ struct DestinationSearchView: View {
 
     // Mock search results, replace later with destination query
     private let mockResults = [
-        "Downtown Station",
-        "Central Library",
-        "University Campus",
-        "City Hall",
-        "Shopping Mall"
+        MockDestination(name: "Downtown Station", address: "123 Main St, Downtown"),
+        MockDestination(name: "Central Library", address: "456 Library Ave, City Center"),
+        MockDestination(name: "University Campus", address: "789 College Rd, University District"),
+        MockDestination(name: "City Hall", address: "101 Government Plaza, Downtown"),
+        MockDestination(name: "Shopping Mall", address: "555 Commerce Blvd, West End")
     ]
 
     var body: some View {
@@ -62,8 +68,8 @@ struct DestinationSearchView: View {
                 if !searchText.isEmpty {
                     ScrollView {
                         VStack(spacing: 0) {
-                            ForEach(filteredResults, id: \.self) { result in
-                                SearchResultRow(title: result)
+                            ForEach(filteredResults) { result in
+                                SearchResultRow(title: result.name, subtitle: result.address)
                                     .onTapGesture {
                                         handleDestinationSelected(result)
                                     }
@@ -88,17 +94,20 @@ struct DestinationSearchView: View {
         }
     }
 
-    private var filteredResults: [String] {
+    private var filteredResults: [MockDestination] {
         if searchText.isEmpty {
             return mockResults
         } else {
-            return mockResults.filter { $0.localizedCaseInsensitiveContains(searchText) }
+            return mockResults.filter {
+                $0.name.localizedCaseInsensitiveContains(searchText) ||
+                $0.address.localizedCaseInsensitiveContains(searchText)
+            }
         }
     }
 
     //Later, use this to set as destination in route plan
-    private func handleDestinationSelected(_ destination: String) {
-        print("Selected destination: \(destination)")
+    private func handleDestinationSelected(_ destination: MockDestination) {
+        print("Selected destination: \(destination.name) at \(destination.address)")
     }
 }
 
