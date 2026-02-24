@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3F4894272F4E549A0018B878 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F4894252F4E549A0018B878 /* Config.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		11A2B5332F453E8800FFB94D /* bus-tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "bus-tracker.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3F4894252F4E549A0018B878 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -45,6 +50,7 @@
 		11A2B52A2F453E8800FFB94D = {
 			isa = PBXGroup;
 			children = (
+				3F4894262F4E549A0018B878 /* Config */,
 				11A2B5352F453E8800FFB94D /* bus-tracker */,
 				11A2B5342F453E8800FFB94D /* Products */,
 			);
@@ -56,6 +62,15 @@
 				11A2B5332F453E8800FFB94D /* bus-tracker.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		3F4894262F4E549A0018B878 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				3F4894252F4E549A0018B878 /* Config.swift */,
+			);
+			name = Config;
+			path = "bus-tracker/Config";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -132,6 +147,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3F4894272F4E549A0018B878 /* Config.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
