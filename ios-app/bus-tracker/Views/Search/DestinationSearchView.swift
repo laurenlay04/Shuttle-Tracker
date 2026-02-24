@@ -6,26 +6,18 @@
 //
 
 import SwiftUI
-
-struct MockDestination: Identifiable, Hashable {
-    let id = UUID()
-    let name: String
-    let address: String
-}
+import MapKit
+import CoreLocation
 
 struct DestinationSearchView: View {
     @State private var searchText: String = ""
     @FocusState private var isSearchFieldFocused: Bool
     @Environment(\.dismiss) private var dismiss
 
-    // Mock search results, replace later with destination query
-    private let mockResults = [
-        MockDestination(name: "Downtown Station", address: "123 Main St, Downtown"),
-        MockDestination(name: "Central Library", address: "456 Library Ave, City Center"),
-        MockDestination(name: "University Campus", address: "789 College Rd, University District"),
-        MockDestination(name: "City Hall", address: "101 Government Plaza, Downtown"),
-        MockDestination(name: "Shopping Mall", address: "555 Commerce Blvd, West End")
-    ]
+    @StateObject private var locationManager = LocationManager()
+    @State private var searchResults: [MKMapItem] = []
+    @State private var isSearching: Bool = false
+    @State private var currentSearch: MKLocalSearch?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -67,12 +59,26 @@ struct DestinationSearchView: View {
                 // Search results list
                 if !searchText.isEmpty {
                     ScrollView {
-                        VStack(spacing: 0) {
-                            ForEach(filteredResults) { result in
-                                SearchResultRow(title: result.name, subtitle: result.address)
+                        if isSearching {
+                            ProgressView()
+                                .padding()
+                                .frame(maxWidth: .infinity)
+                        } else if searchResults.isEmpty {
+                            Text("No results found")
+                                .foregroundColor(.gray)
+                                .padding()
+                                .frame(maxWidth: .infinity)
+                        } else {
+                            LazyVStack(spacing: 0) {
+                                ForEach(searchResults, id: \.self) { result in
+                                    SearchResultRow(
+                                        title: result.name ?? "Unknown",
+                                        subtitle: formatAddress(result.placemark)
+                                    )
                                     .onTapGesture {
                                         handleDestinationSelected(result)
                                     }
+                                }
                             }
                         }
                     }
@@ -91,23 +97,81 @@ struct DestinationSearchView: View {
         }
         .onAppear {
             isSearchFieldFocused = true
+            locationManager.requestPermission()
         }
-    }
+        .onChange(of: searchText) { _, newValue in
+            // Cancel any ongoing search
+            currentSearch?.cancel()
 
-    private var filteredResults: [MockDestination] {
-        if searchText.isEmpty {
-            return mockResults
-        } else {
-            return mockResults.filter {
-                $0.name.localizedCaseInsensitiveContains(searchText) ||
-                $0.address.localizedCaseInsensitiveContains(searchText)
+            if !newValue.isEmpty {
+                performSearch(query: newValue)
+            } else {
+                searchResults = []
+                isSearching = false
             }
         }
     }
 
+    private func performSearch(query: String) {
+        isSearching = true
+
+        let request = MKLocalSearch.Request()
+        request.naturalLanguageQuery = query
+
+        // Use user's location to bias results if available
+        if let userLocation = locationManager.location {
+            let region = MKCoordinateRegion(
+                center: userLocation.coordinate,
+                latitudinalMeters: 50000,  // 50km radius
+                longitudinalMeters: 50000
+            )
+            request.region = region
+        }
+
+        let search = MKLocalSearch(request: request)
+        currentSearch = search
+
+        search.start { [self] response, error in
+            // Only update results if this search is still the current one
+            guard search == currentSearch else { return }
+
+            isSearching = false
+
+            if let error = error {
+                // Ignore cancellation errors
+                if (error as NSError).code == -3 {
+                    return
+                }
+                print("Search error: \(error.localizedDescription)")
+                searchResults = []
+                return
+            }
+
+            searchResults = response?.mapItems ?? []
+        }
+    }
+
+    private func formatAddress(_ placemark: MKPlacemark) -> String {
+        var components: [String] = []
+
+        if let street = placemark.thoroughfare {
+            components.append(street)
+        }
+        if let city = placemark.locality {
+            components.append(city)
+        }
+        if let state = placemark.administrativeArea {
+            components.append(state)
+        }
+
+        return components.isEmpty ? "Address unavailable" : components.joined(separator: ", ")
+    }
+
     //Later, use this to set as destination in route plan
-    private func handleDestinationSelected(_ destination: MockDestination) {
-        print("Selected destination: \(destination.name) at \(destination.address)")
+    private func handleDestinationSelected(_ destination: MKMapItem) {
+        let address = formatAddress(destination.placemark)
+        print("Selected destination: \(destination.name ?? "Unknown") at \(address)")
+        print("Coordinates: \(destination.placemark.coordinate.latitude), \(destination.placemark.coordinate.longitude)")
     }
 }
 
