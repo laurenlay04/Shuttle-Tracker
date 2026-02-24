@@ -10,14 +10,22 @@ import MapKit
 
 struct MapHomeView: View {
     @State private var showSearch = false
+    @StateObject private var locationManager = LocationManager()
+    @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
 
     var body: some View {
         ZStack {
-            // Map placeholder (will be replaced with actual map later)
-            Map()
-                .ignoresSafeArea()
+            Map(position: $position) {
+                UserAnnotation()
+            }
+            .mapStyle(.standard(pointsOfInterest: .excludingAll))
+            .mapControls {
+                MapUserLocationButton()
+                MapCompass()
+                MapScaleView()
+            }
+            .ignoresSafeArea()
 
-            // Search button to trigger search view
             VStack {
                 Spacer()
 
@@ -44,6 +52,9 @@ struct MapHomeView: View {
         }
         .sheet(isPresented: $showSearch) {
             DestinationSearchView()
+        }
+        .onAppear {
+            locationManager.requestPermission()
         }
     }
 }
