@@ -8,7 +8,7 @@ http://127.0.0.1:5001/vehicles/active
 """
 
 from flask import Flask, jsonify
-from vehicle_positions import get_vehicles, get_active_vehicles
+from vehicle_positions import fetch_vehicles
 from datetime import datetime
 
 app = Flask(__name__)
