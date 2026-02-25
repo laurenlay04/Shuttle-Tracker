@@ -14,6 +14,7 @@
 #   first: 5                     → number of itineraries to return
 #
 # NOTES FOR FRONTEND DEVELOPMENT:
+#   - REFER TO otp-server\data\stops.json for easier to read stops lat/long ctrl-f and search stop for specifics
 #   - legs can be WALK or BUS — always check mode before rendering
 #   - route is null on WALK legs, never try to read route.shortName on a walk leg
 #   - legGeometry.points is an encoded polyline (Google format) — use a
