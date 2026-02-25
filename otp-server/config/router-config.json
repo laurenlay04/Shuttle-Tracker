@@ -4,5 +4,11 @@
     "transferSlack": 120,
     "maxTransfers": 4
   },
-  "updaters": []
+  "updaters": [
+    {
+      "type": "vehicle-positions",
+      "url": "https://passio3.com/bobcatshuttle/passioTransit/gtfs/realtime/vehiclePositions",
+      "feedId": "BobcatShuttle",
+      "frequencyMs": 10000
+    },
 }
