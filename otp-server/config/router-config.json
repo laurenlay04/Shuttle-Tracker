@@ -11,4 +11,11 @@
       "feedId": "BobcatShuttle",
       "frequencyMs": 10000
     },
+    {
+      "type": "stop-time-updater",
+      "url": "https://passio3.com/bobcatshuttle/passioTransit/gtfs/realtime/tripUpdates",
+      "feedId": "BobcatShuttle",
+      "frequencyMs": 30000
+    }
+  ]
 }
