@@ -1,0 +1,356 @@
+[
+  {
+    "stop_id": "Algrta",
+    "name": "Algarita",
+    "latitude": 29.898224,
+    "longitude": -97.961911
+  },
+  {
+    "stop_id": "Bexar",
+    "name": "Bexar Hall",
+    "latitude": 29.886671,
+    "longitude": -97.947861
+  },
+  {
+    "stop_id": "BisSqu",
+    "name": "Bishop Square",
+    "latitude": 29.902378,
+    "longitude": -97.955508
+  },
+  {
+    "stop_id": "BobVil",
+    "name": "Bobcat Village",
+    "latitude": 29.894301,
+    "longitude": -97.920891
+  },
+  {
+    "stop_id": "CabBea",
+    "name": "Cabana Beach",
+    "latitude": 29.850909,
+    "longitude": -97.947531
+  },
+  {
+    "stop_id": "Castle",
+    "name": "Castle Rock",
+    "latitude": 29.895157,
+    "longitude": -97.909813
+  },
+  {
+    "stop_id": "Cmnche",
+    "name": "Comanche",
+    "latitude": 29.887958,
+    "longitude": -97.945236
+  },
+  {
+    "stop_id": "CprBch",
+    "name": "Copper Beech",
+    "latitude": 29.900152,
+    "longitude": -97.913223
+  },
+  {
+    "stop_id": "DakRan",
+    "name": "Dakota Ranch",
+    "latitude": 29.897573,
+    "longitude": -97.968999
+  },
+  {
+    "stop_id": "Edge",
+    "name": "Edge",
+    "latitude": 29.896736,
+    "longitude": -97.966551
+  },
+  {
+    "stop_id": "Elvtn",
+    "name": "Elevation",
+    "latitude": 29.901567,
+    "longitude": -97.916338
+  },
+  {
+    "stop_id": "Highcr",
+    "name": "Highcrest",
+    "latitude": 29.893199,
+    "longitude": -97.958512
+  },
+  {
+    "stop_id": "HilRan",
+    "name": "Hillside Ranch",
+    "latitude": 29.898208,
+    "longitude": -97.946431
+  },
+  {
+    "stop_id": "Hollnd",
+    "name": "Holland",
+    "latitude": 29.898032,
+    "longitude": -97.947564
+  },
+  {
+    "stop_id": "LBJ1",
+    "name": "LBJ Bay 1",
+    "latitude": 29.889521,
+    "longitude": -97.944948
+  },
+  {
+    "stop_id": "LBJ2",
+    "name": "LBJ Bay 2",
+    "latitude": 29.889914,
+    "longitude": -97.945098
+  },
+  {
+    "stop_id": "LBJ",
+    "name": "LBJ Student Center Bus Loop",
+    "latitude": 29.889499,
+    "longitude": -97.944899
+  },
+  {
+    "stop_id": "Lantna",
+    "name": "Lantana",
+    "latitude": 29.887231,
+    "longitude": -97.939551
+  },
+  {
+    "stop_id": "LeahAv",
+    "name": "Leah Ave",
+    "latitude": 29.850672,
+    "longitude": -97.952499
+  },
+  {
+    "stop_id": "Lindsy",
+    "name": "Lindsey St",
+    "latitude": 29.886112,
+    "longitude": -97.945436
+  },
+  {
+    "stop_id": "LivOak",
+    "name": "Live Oak",
+    "latitude": 29.890741,
+    "longitude": -97.937079
+  },
+  {
+    "stop_id": "Lyndon",
+    "name": "Lyndon",
+    "latitude": 29.887452,
+    "longitude": -97.923721
+  },
+  {
+    "stop_id": "MdwCtr",
+    "name": "Meadows Center",
+    "latitude": 29.891921,
+    "longitude": -97.927444
+  },
+  {
+    "stop_id": "OldMil",
+    "name": "Old Mill",
+    "latitude": 29.897842,
+    "longitude": -97.915863
+  },
+  {
+    "stop_id": "Palazo",
+    "name": "Palazzo",
+    "latitude": 29.855013,
+    "longitude": -97.950657
+  },
+  {
+    "stop_id": "Uhland",
+    "name": "Post at Uhland",
+    "latitude": 29.899605,
+    "longitude": -97.918231
+  },
+  {
+    "stop_id": "Outlet",
+    "name": "Prime Outlet",
+    "latitude": 29.826799,
+    "longitude": -97.984196
+  },
+  {
+    "stop_id": "Quad1",
+    "name": "Quad Bay 1",
+    "latitude": 29.890629,
+    "longitude": -97.941428
+  },
+  {
+    "stop_id": "Quad2",
+    "name": "Quad Bay 2",
+    "latitude": 29.890339,
+    "longitude": -97.941383
+  },
+  {
+    "stop_id": "Quad3",
+    "name": "Quad Bay 3",
+    "latitude": 29.890059,
+    "longitude": -97.941434
+  },
+  {
+    "stop_id": "Quad4",
+    "name": "Quad Bay 4",
+    "latitude": 29.890118,
+    "longitude": -97.941216
+  },
+  {
+    "stop_id": "Quad5",
+    "name": "Quad Bay 5",
+    "latitude": 29.890821,
+    "longitude": -97.941129
+  },
+  {
+    "stop_id": "Quad",
+    "name": "Quad Bus Loop",
+    "latitude": 29.890191,
+    "longitude": -97.941246
+  },
+  {
+    "stop_id": "RecCtr",
+    "name": "Rec Center",
+    "latitude": 29.888353,
+    "longitude": -97.949731
+  },
+  {
+    "stop_id": "Retrt",
+    "name": "Retreat",
+    "latitude": 29.895801,
+    "longitude": -97.962957
+  },
+  {
+    "stop_id": "RivRdg",
+    "name": "River Ridge Parkway",
+    "latitude": 29.903891,
+    "longitude": -97.900093
+  },
+  {
+    "stop_id": "RivRan",
+    "name": "Riverside Ranch",
+    "latitude": 29.891643,
+    "longitude": -97.908611
+  },
+  {
+    "stop_id": "Sewell",
+    "name": "Sewell",
+    "latitude": 29.887789,
+    "longitude": -97.935511
+  },
+  {
+    "stop_id": "Speck",
+    "name": "Speck Garage",
+    "latitude": 29.890971,
+    "longitude": -97.952682
+  },
+  {
+    "stop_id": "SprMrc",
+    "name": "Spring Marc",
+    "latitude": 29.848271,
+    "longitude": -97.950399
+  },
+  {
+    "stop_id": "THH1",
+    "name": "THH Bay 1",
+    "latitude": 29.887401,
+    "longitude": -97.942112
+  },
+  {
+    "stop_id": "THH2",
+    "name": "THH Bay 2",
+    "latitude": 29.887427,
+    "longitude": -97.941907
+  },
+  {
+    "stop_id": "THH4",
+    "name": "THH Bay 4",
+    "latitude": 29.887501,
+    "longitude": -97.941303
+  },
+  {
+    "stop_id": "Target",
+    "name": "Target",
+    "latitude": 29.845702,
+    "longitude": -97.969271
+  },
+  {
+    "stop_id": "Tellrd",
+    "name": "Telluride",
+    "latitude": 29.900756,
+    "longitude": -97.908616
+  },
+  {
+    "stop_id": "TheGrv",
+    "name": "The Grove",
+    "latitude": 29.903148,
+    "longitude": -97.900235
+  },
+  {
+    "stop_id": "Lodge",
+    "name": "The Lodge Apartments",
+    "latitude": 29.892762,
+    "longitude": -97.903771
+  },
+  {
+    "stop_id": "Outpst",
+    "name": "The Outpost",
+    "latitude": 29.904409,
+    "longitude": -97.913641
+  },
+  {
+    "stop_id": "Thorpe",
+    "name": "Thorpe Lane",
+    "latitude": 29.888743,
+    "longitude": -97.920403
+  },
+  {
+    "stop_id": "Tower",
+    "name": "Tower",
+    "latitude": 29.886831,
+    "longitude": -97.942261
+  },
+  {
+    "stop_id": "THH",
+    "name": "Trauth Huffman Hall",
+    "latitude": 29.887428,
+    "longitude": -97.941864
+  },
+  {
+    "stop_id": "UFCUE",
+    "name": "UFCU Stadium East",
+    "latitude": 29.891781,
+    "longitude": -97.923342
+  },
+  {
+    "stop_id": "UFCUW",
+    "name": "UFCU Stadium West",
+    "latitude": 29.888834,
+    "longitude": -97.926421
+  },
+  {
+    "stop_id": "UEC",
+    "name": "University Events Center",
+    "latitude": 29.888214,
+    "longitude": -97.931705
+  },
+  {
+    "stop_id": "Uptown",
+    "name": "Uptown Square",
+    "latitude": 29.890997,
+    "longitude": -97.919626
+  },
+  {
+    "stop_id": "Vrndah",
+    "name": "Verandah",
+    "latitude": 29.899932,
+    "longitude": -97.910177
+  },
+  {
+    "stop_id": "WtrTwr",
+    "name": "Water Tower",
+    "latitude": 29.890126,
+    "longitude": -97.953095
+  },
+  {
+    "stop_id": "WestAv",
+    "name": "West Avenue",
+    "latitude": 29.894731,
+    "longitude": -97.917059
+  },
+  {
+    "stop_id": "WoodSt",
+    "name": "Woods Street",
+    "latitude": 29.887313,
+    "longitude": -97.941604
+  }
+]
