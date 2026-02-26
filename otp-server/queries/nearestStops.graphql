@@ -5,14 +5,14 @@
 # Server: http://localhost:8080/graphiql
 #
 # USAGE:
-#   Replace lat/lon with the user's current GPS coordinates
-#   or a selected location on the map.
-#   Copy & Paste into the server any changes do locally not remotely
+#   This query uses GraphQL variables for lat/lon/radius values.
+#   The iOS app passes these as variables in the request.
 #
-# VARIABLES TO SWAP:
-#   lat        → user's current latitude
-#   lon        → user's current longitude
-#   radius     → search radius in meters (300 = ~3 min walk)
+# VARIABLES:
+#   $lat              → user's current latitude (Float!)
+#   $lon              → user's current longitude (Float!)
+#   $radius           → primary search radius in meters (Int!) - default 300
+#   $expandedRadius   → expanded search radius in meters (Int!) - default 800
 #
 # NOTES FOR FRONTEND DEVELOPMENT:
 #   - results are sorted by distance closest first
@@ -21,11 +21,16 @@
 #   - cross reference stop names with data/stops.json for full stop info
 #   - a radius of 300-500m works well for on-campus use
 #   - increase radius if no stops are returned (user may be far from campus)
-#   - expanded repeats nearby's stops as well, just expands the orignal query
+#   - expanded repeats nearby's stops as well, just expands the original query
 #   - can remove expanded query if wanted, just an option for development
 # -------------------------------------------------------
-{
-  nearby: stopsByRadius(lat: 29.890191, lon: -97.941246, radius: 300) {
+query NearbyStops(
+  $lat: Float!
+  $lon: Float!
+  $radius: Int!
+  $expandedRadius: Int!
+) {
+  nearby: stopsByRadius(lat: $lat, lon: $lon, radius: $radius) {
     edges {
       node {
         stop {
@@ -39,7 +44,7 @@
     }
   }
 
-  expanded: stopsByRadius(lat: 29.890191, lon: -97.941246, radius: 800) {
+  expanded: stopsByRadius(lat: $lat, lon: $lon, radius: $expandedRadius) {
     edges {
       node {
         stop {
