@@ -21,14 +21,29 @@ class OTPService {
 
     private init() {}
 
+    // MARK: - GraphQL File Loading
+
+    /// Loads a GraphQL query from a .graphql file in the app bundle
+    /// - Parameter filename: Name of the file without extension (e.g., "planConnection")
+    /// - Returns: The GraphQL query string
+    /// - Throws: OTPServiceError.invalidResponse if file not found
+    private func loadGraphQLQuery(named filename: String) throws -> String {
+        guard let url = Bundle.main.url(forResource: filename, withExtension: "graphql") else {
+            throw OTPServiceError.invalidResponse
+        }
+        return try String(contentsOf: url, encoding: .utf8)
+    }
+
     /// Executes a GraphQL query against the OpenTripPlanner API
     /// - Parameters:
     ///   - query: The GraphQL query string
+    ///   - variables: Optional variables for the GraphQL query
     ///   - responseType: The type to decode the response into
     /// - Returns: Decoded response of type T
     /// - Throws: OTPServiceError for any failures
     private func executeQuery<T: Decodable>(
         query: String,
+        variables: [String: Any]? = nil,
         responseType: T.Type
     ) async throws -> T {
 
@@ -42,8 +57,11 @@ class OTPService {
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
-        // Create request body
-        let body: [String: String] = ["query": query]
+        // Create request body with query and optional variables
+        var body: [String: Any] = ["query": query]
+        if let variables = variables {
+            body["variables"] = variables
+        }
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 
         // Execute request
