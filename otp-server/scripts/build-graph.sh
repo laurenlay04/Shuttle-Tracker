@@ -1,1 +1,13 @@
 #!/usr/bin/env bash
+# Move to repository data directory.
+cd ../data
+
+# For x86 devices (default).
+if [ -z "${1-}" ]
+then
+    docker run --rm -v "$(pwd):/var/opentripplanner" -e JAVA_OPTIONS="-Xmx4G" opentripplanner/opentripplanner:latest --build --save
+# For Apple Silicon / ARM devices.
+fi
+
+# Move graph.obj to the repository's graph directory.
+mv graph.obj ../graph
