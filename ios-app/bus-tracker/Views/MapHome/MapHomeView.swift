@@ -12,9 +12,10 @@ struct MapHomeView: View {
     private let compactDetent: PresentationDetent = .height(Self.minimumSheetHeight)
     @State private var selectedDetent: PresentationDetent = .height(Self.minimumSheetHeight)
     @State private var activeModal: Modal?
+    @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
 
     var body: some View {
-        Map()
+        Map(position: $position)
             .mapStyle(.standard(pointsOfInterest: .excludingAll))
             .ignoresSafeArea()
             .sheet(isPresented: .constant(true)) {
