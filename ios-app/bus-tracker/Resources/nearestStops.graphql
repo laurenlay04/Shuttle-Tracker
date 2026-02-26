@@ -1,0 +1,60 @@
+# nearestStops.graphql
+# -------------------------------------------------------
+# Nearest stops query for TXST Bobcat Shuttle
+# Used by: Map screen / stop picker
+# Server: http://localhost:8080/graphiql
+#
+# USAGE:
+#   This query uses GraphQL variables for lat/lon/radius values.
+#   The iOS app passes these as variables in the request.
+#
+# VARIABLES:
+#   $lat              → user's current latitude (Float!)
+#   $lon              → user's current longitude (Float!)
+#   $radius           → primary search radius in meters (Int!) - default 300
+#   $expandedRadius   → expanded search radius in meters (Int!) - default 800
+#
+# NOTES FOR FRONTEND DEVELOPMENT:
+#   - results are sorted by distance closest first
+#   - distance is in meters
+#   - gtfsId format is "BobcatShuttle:StopId" e.g. "BobcatShuttle:Quad"
+#   - cross reference stop names with data/stops.json for full stop info
+#   - a radius of 300-500m works well for on-campus use
+#   - increase radius if no stops are returned (user may be far from campus)
+#   - expanded repeats nearby's stops as well, just expands the original query
+#   - can remove expanded query if wanted, just an option for development
+# -------------------------------------------------------
+query NearbyStops(
+  $lat: Float!
+  $lon: Float!
+  $radius: Int!
+  $expandedRadius: Int!
+) {
+  nearby: stopsByRadius(lat: $lat, lon: $lon, radius: $radius) {
+    edges {
+      node {
+        stop {
+          gtfsId
+          name
+          lat
+          lon
+        }
+        distance
+      }
+    }
+  }
+
+  expanded: stopsByRadius(lat: $lat, lon: $lon, radius: $expandedRadius) {
+    edges {
+      node {
+        stop {
+          gtfsId
+          name
+          lat
+          lon
+        }
+        distance
+      }
+    }
+  }
+}
