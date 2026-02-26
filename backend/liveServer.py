@@ -38,8 +38,15 @@ def vehicles():
 
 @app.route('/vehicles/active')
 def vehicles_active():
-    pass
-
-
+    try:
+        data = get_vehicles(active_only=True)
+        return jsonify({
+            "vehicles": data,
+            "count": len(data),
+            "lastUpdated": datetime.now().strftime("%H:%M:%S")
+        })
+    except RuntimeError as e:
+        return jsonify({"error": str(e)}), 503
+ 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001, debug=True)
