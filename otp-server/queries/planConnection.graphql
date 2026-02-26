@@ -25,10 +25,10 @@
 #   - all times are in CST (America/Chicago)
 # -------------------------------------------------------
 query PlanConnection(
-  $originLat: Float!
-  $originLon: Float!
-  $destLat: Float!
-  $destLon: Float!
+  $originLat: CoordinateValue!
+  $originLon: CoordinateValue!
+  $destLat: CoordinateValue!
+  $destLon: CoordinateValue!
   $first: Int!
 )
 {
