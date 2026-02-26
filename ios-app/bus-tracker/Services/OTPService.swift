@@ -127,4 +127,40 @@ class OTPService {
 
         return response.data.planConnection
     }
+
+    /// Fetches nearby bus stops using the nearestStops GraphQL query
+    /// - Parameters:
+    ///   - latitude: User's current latitude
+    ///   - longitude: User's current longitude
+    ///   - radius: Primary search radius in meters (default: 300m = ~3 min walk)
+    ///   - expandedRadius: Expanded search radius in meters (default: 800m)
+    /// - Returns: NearbyStopsData containing nearby and expanded stop results
+    /// - Throws: OTPServiceError for any failures
+    func fetchNearbyStops(
+        latitude: Double,
+        longitude: Double,
+        radius: Int = 300,
+        expandedRadius: Int = 800
+    ) async throws -> NearbyStopsData {
+
+        // Load the GraphQL query from nearestStops.graphql file
+        let query = try loadGraphQLQuery(named: "nearestStops")
+
+        // Define variables for the query
+        let variables: [String: Any] = [
+            "lat": latitude,
+            "lon": longitude,
+            "radius": radius,
+            "expandedRadius": expandedRadius
+        ]
+
+        // Execute the query with variables and extract the data from the response
+        let response = try await executeQuery(
+            query: query,
+            variables: variables,
+            responseType: NearbyStopsResponse.self
+        )
+
+        return response.data
+    }
 }
