@@ -84,4 +84,47 @@ class OTPService {
             throw OTPServiceError.decodingError(error)
         }
     }
+
+    // MARK: - Public API Methods
+
+    /// Fetches trip plans from origin to destination using the planConnection GraphQL query
+    /// - Parameters:
+    ///   - originLat: Origin latitude
+    ///   - originLon: Origin longitude
+    ///   - destinationLat: Destination latitude
+    ///   - destinationLon: Destination longitude
+    ///   - maxItineraries: Maximum number of itineraries to return (default: 5)
+    /// - Returns: PlanConnection containing multiple trip options
+    /// - Throws: OTPServiceError for any failures
+    func fetchPlanConnection(
+        originLat: Double,
+        originLon: Double,
+        destinationLat: Double,
+        destinationLon: Double,
+        maxItineraries: Int = 5
+    ) async throws -> PlanConnection {
+
+        // Load the GraphQL query from planConnection.graphql file
+        let query = try loadGraphQLQuery(named: "planConnection")
+
+        // Define variables for the query
+        // Note: Coordinates are passed as Double but the GraphQL schema
+        // expects CoordinateValue! type, which accepts numeric values
+        let variables: [String: Any] = [
+            "originLat": originLat,
+            "originLon": originLon,
+            "destLat": destinationLat,
+            "destLon": destinationLon,
+            "first": maxItineraries
+        ]
+
+        // Execute the query with variables and extract the planConnection from the response
+        let response = try await executeQuery(
+            query: query,
+            variables: variables,
+            responseType: PlanConnectionResponse.self
+        )
+
+        return response.data.planConnection
+    }
 }
