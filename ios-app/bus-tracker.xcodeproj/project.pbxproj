@@ -24,6 +24,12 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				Services/.gitkeep,
+				ViewModels/.gitkeep,
+				Views/MapHome/.gitkeep,
+				Views/Search/.gitkeep,
+				Views/TripDetail/.gitkeep,
+				Views/TripPlans/.gitkeep,
 			);
 			target = 11A2B5322F453E8800FFB94D /* bus-tracker */;
 		};
