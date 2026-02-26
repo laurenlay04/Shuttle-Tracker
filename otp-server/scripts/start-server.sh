@@ -3,6 +3,14 @@
 # Change directory to location of graph.obj
 cd ../graph
 
+# Stops and removes any existing Docker container bound to port 8080.
+EXISTING=$(docker ps -q --filter "publish=8080")
+if [ -n "$EXISTING" ]
+then
+    echo "Stopping existing container(s) on port 8080: $EXISTING"
+    docker rm -f $EXISTING >/dev/null
+fi
+
 # For x86 devices (default).
 if [ -z "${1-}" ]
 then
