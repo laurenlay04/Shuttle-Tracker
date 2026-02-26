@@ -26,8 +26,6 @@
 				Info.plist,
 				Services/.gitkeep,
 				ViewModels/.gitkeep,
-				Views/MapHome/.gitkeep,
-				Views/Search/.gitkeep,
 				Views/TripDetail/.gitkeep,
 				Views/TripPlans/.gitkeep,
 			);
