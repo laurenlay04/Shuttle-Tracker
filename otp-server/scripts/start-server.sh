@@ -12,6 +12,15 @@ then
         -e JAVA_OPTIONS="-Xmx4G" \
         opentripplanner/opentripplanner:latest \
         --load --serve
+# For Apple Silicon / ARM devices.
+elif [ "$1" = "arm64" ]
+then
+    exec docker run --rm --platform linux/amd64 \
+        -p 8080:8080 \
+        -v "$(pwd)":/var/opentripplanner \
+        -e JAVA_OPTIONS="-Xmx4G" \
+        opentripplanner/opentripplanner:latest \
+        --load --serve
 fi
 
 # Return directory to scripts.
