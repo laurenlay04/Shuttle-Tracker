@@ -14,7 +14,7 @@ fi
 # For x86 devices (default).
 if [ -z "${1-}" ]
 then
-    exec docker run --rm \
+    docker run --rm \
         -p 8080:8080 \
         -v "$(pwd)":/var/opentripplanner \
         -e JAVA_OPTIONS="-Xmx4G" \
@@ -23,7 +23,7 @@ then
 # For Apple Silicon / ARM devices.
 elif [ "$1" = "arm64" ]
 then
-    exec docker run --rm --platform linux/amd64 \
+    docker run --rm --platform linux/amd64 \
         -p 8080:8080 \
         -v "$(pwd)":/var/opentripplanner \
         -e JAVA_OPTIONS="-Xmx4G" \
