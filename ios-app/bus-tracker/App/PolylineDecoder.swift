@@ -11,10 +11,10 @@
 //   call decodePolyline(points) with legGeometry.points from planConnection
 //   returns [CLLocationCoordinate2D] ready to draw on the map
 
-import CoreLocation
-import Polyline
+//import CoreLocation
+//import Polyline
 
-func decodePolyline(_ encoded: String) -> [CLLocationCoordinate2D] {
-    let polyline = Polyline(encodedPolyline: encoded)
-    return polyline.coordinates ?? []
-}
+//func decodePolyline(_ encoded: String) -> [CLLocationCoordinate2D] {
+   // let polyline = Polyline(encodedPolyline: encoded)
+   // return polyline.coordinates ?? []
+//}
