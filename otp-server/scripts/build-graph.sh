@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+
 # Move to repository data directory.
 cd ../data
 
