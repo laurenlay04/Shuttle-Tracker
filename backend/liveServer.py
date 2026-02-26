@@ -8,25 +8,45 @@ http://127.0.0.1:5001/vehicles/active
 """
 
 from flask import Flask, jsonify
-from vehicle_positions import fetch_vehicles
+from vehicle_positions import get_vehicles
 from datetime import datetime
 
 app = Flask(__name__)
 
 @app.route('/')
 def index():
-    pass
-
+    return jsonify({
+        "service": "TXST Bobcat Shuttle API",
+        "status": "running",
+        "endpoints": [
+            "/vehicles",
+            "/vehicles/active"
+        ]
+    })
 
 @app.route('/vehicles')
 def vehicles():
-    pass
-
+    try:
+        data = get_vehicles()
+        return jsonify({
+            "vehicles": data,
+            "count": len(data),
+            "lastUpdated": datetime.now().strftime("%H:%M:%S")
+        })
+    except RuntimeError as e:
+        return jsonify({"error": str(e)}), 503
 
 @app.route('/vehicles/active')
 def vehicles_active():
-    pass
-
-
+    try:
+        data = get_vehicles(active_only=True)
+        return jsonify({
+            "vehicles": data,
+            "count": len(data),
+            "lastUpdated": datetime.now().strftime("%H:%M:%S")
+        })
+    except RuntimeError as e:
+        return jsonify({"error": str(e)}), 503
+ 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001, debug=True)
