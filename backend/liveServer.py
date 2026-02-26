@@ -15,8 +15,14 @@ app = Flask(__name__)
 
 @app.route('/')
 def index():
-    pass
-
+    return jsonify({
+        "service": "TXST Bobcat Shuttle API",
+        "status": "running",
+        "endpoints": [
+            "/vehicles",
+            "/vehicles/active"
+        ]
+    })
 
 @app.route('/vehicles')
 def vehicles():
