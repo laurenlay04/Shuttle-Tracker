@@ -1,0 +1,55 @@
+# nearestStops.graphql
+# -------------------------------------------------------
+# Nearest stops query for TXST Bobcat Shuttle
+# Used by: Map screen / stop picker
+# Server: http://localhost:8080/graphiql
+#
+# USAGE:
+#   Replace lat/lon with the user's current GPS coordinates
+#   or a selected location on the map.
+#   Copy & Paste into the server any changes do locally not remotely
+#
+# VARIABLES TO SWAP:
+#   lat        → user's current latitude
+#   lon        → user's current longitude
+#   radius     → search radius in meters (300 = ~3 min walk)
+#
+# NOTES FOR FRONTEND DEVELOPMENT:
+#   - results are sorted by distance closest first
+#   - distance is in meters
+#   - gtfsId format is "BobcatShuttle:StopId" e.g. "BobcatShuttle:Quad"
+#   - cross reference stop names with data/stops.json for full stop info
+#   - a radius of 300-500m works well for on-campus use
+#   - increase radius if no stops are returned (user may be far from campus)
+#   - expanded repeats nearby's stops as well, just expands the orignal query
+#   - can remove expanded query if wanted, just an option for development
+# -------------------------------------------------------
+{
+  nearby: stopsByRadius(lat: 29.890191, lon: -97.941246, radius: 300) {
+    edges {
+      node {
+        stop {
+          gtfsId
+          name
+          lat
+          lon
+        }
+        distance
+      }
+    }
+  }
+
+  expanded: stopsByRadius(lat: 29.890191, lon: -97.941246, radius: 800) {
+    edges {
+      node {
+        stop {
+          gtfsId
+          name
+          lat
+          lon
+        }
+        distance
+      }
+    }
+  }
+}

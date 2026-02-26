@@ -18,6 +18,7 @@ struct DestinationSearchView: View {
     @State private var searchResults: [MKMapItem] = []
     @State private var isSearching: Bool = false
     @State private var currentSearch: MKLocalSearch?
+    @State private var debounceTask: Task<Void, Never>?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -100,11 +101,23 @@ struct DestinationSearchView: View {
             locationManager.requestPermission()
         }
         .onChange(of: searchText) { _, newValue in
-            // Cancel any ongoing search
+            // Cancel previous debounce task and search
+            debounceTask?.cancel()
             currentSearch?.cancel()
 
             if !newValue.isEmpty {
-                performSearch(query: newValue)
+                // Debounce: wait 0.3 seconds before searching
+                debounceTask = Task {
+                    try? await Task.sleep(nanoseconds: 300_000_000) // 0.3 seconds
+
+                    // Check if task was cancelled
+                    guard !Task.isCancelled else { return }
+
+                    // Perform search on main thread
+                    await MainActor.run {
+                        performSearch(query: newValue)
+                    }
+                }
             } else {
                 searchResults = []
                 isSearching = false
