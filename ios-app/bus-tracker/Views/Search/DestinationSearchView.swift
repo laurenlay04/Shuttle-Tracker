@@ -15,10 +15,7 @@ struct DestinationSearchView: View {
     @Environment(\.dismiss) private var dismiss
 
     @StateObject private var locationManager = LocationManager()
-    @State private var searchResults: [MKMapItem] = []
-    @State private var isSearching: Bool = false
-    @State private var currentSearch: MKLocalSearch?
-    @State private var debounceTask: Task<Void, Never>?
+    @StateObject private var viewModel = SearchViewModel()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -60,21 +57,21 @@ struct DestinationSearchView: View {
                 // Search results list
                 if !searchText.isEmpty {
                     ScrollView {
-                        if isSearching {
+                        if viewModel.isSearching {
                             ProgressView()
                                 .padding()
                                 .frame(maxWidth: .infinity)
-                        } else if searchResults.isEmpty {
+                        } else if viewModel.searchResults.isEmpty {
                             Text("No results found")
                                 .foregroundColor(.gray)
                                 .padding()
                                 .frame(maxWidth: .infinity)
                         } else {
                             LazyVStack(spacing: 0) {
-                                ForEach(searchResults, id: \.self) { result in
+                                ForEach(viewModel.searchResults, id: \.self) { result in
                                     SearchResultRow(
                                         title: result.name ?? "Unknown",
-                                        subtitle: formatAddress(result.placemark)
+                                        subtitle: viewModel.formatAddress(result)
                                     )
                                     .onTapGesture {
                                         handleDestinationSelected(result)
@@ -101,90 +98,17 @@ struct DestinationSearchView: View {
             locationManager.requestPermission()
         }
         .onChange(of: searchText) { _, newValue in
-            // Cancel previous debounce task and search
-            debounceTask?.cancel()
-            currentSearch?.cancel()
-
-            if !newValue.isEmpty {
-                // Debounce: wait 0.3 seconds before searching
-                debounceTask = Task {
-                    try? await Task.sleep(nanoseconds: 300_000_000) // 0.3 seconds
-
-                    // Check if task was cancelled
-                    guard !Task.isCancelled else { return }
-
-                    // Perform search on main thread
-                    await MainActor.run {
-                        performSearch(query: newValue)
-                    }
-                }
-            } else {
-                searchResults = []
-                isSearching = false
-            }
+            viewModel.search(query: newValue, userLocation: locationManager.location)
         }
     }
 
-    private func performSearch(query: String) {
-        isSearching = true
-
-        let request = MKLocalSearch.Request()
-        request.naturalLanguageQuery = query
-
-        // Use user's location to bias results if available
-        if let userLocation = locationManager.location {
-            let region = MKCoordinateRegion(
-                center: userLocation.coordinate,
-                latitudinalMeters: 50000,  // 50km radius
-                longitudinalMeters: 50000
-            )
-            request.region = region
-        }
-
-        let search = MKLocalSearch(request: request)
-        currentSearch = search
-
-        search.start { [self] response, error in
-            // Only update results if this search is still the current one
-            guard search == currentSearch else { return }
-
-            isSearching = false
-
-            if let error = error {
-                // Ignore cancellation errors
-                if (error as NSError).code == -3 {
-                    return
-                }
-                print("Search error: \(error.localizedDescription)")
-                searchResults = []
-                return
-            }
-
-            searchResults = response?.mapItems ?? []
-        }
-    }
-
-    private func formatAddress(_ placemark: MKPlacemark) -> String {
-        var components: [String] = []
-
-        if let street = placemark.thoroughfare {
-            components.append(street)
-        }
-        if let city = placemark.locality {
-            components.append(city)
-        }
-        if let state = placemark.administrativeArea {
-            components.append(state)
-        }
-
-        return components.isEmpty ? "Address unavailable" : components.joined(separator: ", ")
-    }
-
-    //Later, use this to set as destination in route plan
+    // Later, use this to set as destination in route plan
     private func handleDestinationSelected(_ destination: MKMapItem) {
-        let address = formatAddress(destination.placemark)
+        let address = viewModel.formatAddress(destination)
+        let coordinate = destination.placemark.coordinate
+
         print("Selected destination: \(destination.name ?? "Unknown") at \(address)")
-        print("Coordinates: \(destination.placemark.coordinate.latitude), \(destination.placemark.coordinate.longitude)")
+        print("Coordinates: \(coordinate.latitude), \(coordinate.longitude)")
     }
 }
 
