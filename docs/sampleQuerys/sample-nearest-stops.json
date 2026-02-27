@@ -1,0 +1,133 @@
+{
+  "data": {
+    "nearby": {
+      "edges": [
+        {
+          "node": {
+            "stop": {
+              "gtfsId": "BobcatShuttle:Quad",
+              "name": "Quad Bus Loop",
+              "lat": 29.890191,
+              "lon": -97.941246
+            },
+            "distance": 12
+          }
+        },
+        {
+          "node": {
+            "stop": {
+              "gtfsId": "BobcatShuttle:Quad1",
+              "name": "Quad Bay 1",
+              "lat": 29.890629,
+              "lon": -97.941428
+            },
+            "distance": 53
+          }
+        },
+        {
+          "node": {
+            "stop": {
+              "gtfsId": "BobcatShuttle:Quad2",
+              "name": "Quad Bay 2",
+              "lat": 29.890339,
+              "lon": -97.941383
+            },
+            "distance": 61
+          }
+        },
+        {
+          "node": {
+            "stop": {
+              "gtfsId": "BobcatShuttle:THH",
+              "name": "Trauth Huffman Hall",
+              "lat": 29.887428,
+              "lon": -97.941864
+            },
+            "distance": 309
+          }
+        }
+      ]
+    },
+    "expanded": {
+      "edges": [
+        {
+          "node": {
+            "stop": {
+              "gtfsId": "BobcatShuttle:Quad",
+              "name": "Quad Bus Loop",
+              "lat": 29.890191,
+              "lon": -97.941246
+            },
+            "distance": 12
+          }
+        },
+        {
+          "node": {
+            "stop": {
+              "gtfsId": "BobcatShuttle:Quad1",
+              "name": "Quad Bay 1",
+              "lat": 29.890629,
+              "lon": -97.941428
+            },
+            "distance": 53
+          }
+        },
+        {
+          "node": {
+            "stop": {
+              "gtfsId": "BobcatShuttle:Quad2",
+              "name": "Quad Bay 2",
+              "lat": 29.890339,
+              "lon": -97.941383
+            },
+            "distance": 61
+          }
+        },
+        {
+          "node": {
+            "stop": {
+              "gtfsId": "BobcatShuttle:THH",
+              "name": "Trauth Huffman Hall",
+              "lat": 29.887428,
+              "lon": -97.941864
+            },
+            "distance": 309
+          }
+        },
+        {
+          "node": {
+            "stop": {
+              "gtfsId": "BobcatShuttle:LBJ",
+              "name": "LBJ Student Center Bus Loop",
+              "lat": 29.889499,
+              "lon": -97.944899
+            },
+            "distance": 387
+          }
+        },
+        {
+          "node": {
+            "stop": {
+              "gtfsId": "BobcatShuttle:LBJ1",
+              "name": "LBJ Bay 1",
+              "lat": 29.889521,
+              "lon": -97.944948
+            },
+            "distance": 391
+          }
+        },
+        {
+          "node": {
+            "stop": {
+              "gtfsId": "BobcatShuttle:LBJ2",
+              "name": "LBJ Bay 2",
+              "lat": 29.889914,
+              "lon": -97.945098
+            },
+            "distance": 412
+          }
+        }
+      ]
+    }
+  }
+}

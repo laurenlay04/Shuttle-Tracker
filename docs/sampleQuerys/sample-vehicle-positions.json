@@ -1,0 +1,76 @@
+{
+  "vehicles": [
+    {
+      "vehicle_id": "17058",
+      "vehicle_name": "413",
+      "route_id": "70859",
+      "route_name": "Thorpe Express",
+      "latitude": 29.889478,
+      "longitude": -97.9347587,
+      "heading": 150.06,
+      "passenger_load": 0,
+      "trip_id": "1061627",
+      "status": "IN_SERVICE",
+      "timestamp": "04:23 PM",
+      "color": "98e817"
+    },
+    {
+      "vehicle_id": "17042",
+      "vehicle_name": "504",
+      "route_id": "70860",
+      "route_name": "Aquarena Springs",
+      "latitude": 29.886775,
+      "longitude": -97.942223,
+      "heading": 270.6,
+      "passenger_load": 0,
+      "trip_id": "1061626",
+      "status": "IN_SERVICE",
+      "timestamp": "04:23 PM",
+      "color": "0070C0"
+    },
+    {
+      "vehicle_id": "17031",
+      "vehicle_name": "446",
+      "route_id": "70860",
+      "route_name": "Aquarena Springs",
+      "latitude": 29.893106,
+      "longitude": -97.913698,
+      "heading": 272.5,
+      "passenger_load": 0,
+      "trip_id": "1061467",
+      "status": "IN_SERVICE",
+      "timestamp": "04:23 PM",
+      "color": "0070C0"
+    },
+    {
+      "vehicle_id": "17019",
+      "vehicle_name": "431",
+      "route_id": "70861",
+      "route_name": "Blanco River",
+      "latitude": 29.886134,
+      "longitude": -97.940652,
+      "heading": 351.7,
+      "passenger_load": 0,
+      "trip_id": "1061500",
+      "status": "IN_SERVICE",
+      "timestamp": "04:23 PM",
+      "color": "FF0000"
+    },
+    {
+      "vehicle_id": "17020",
+      "vehicle_name": "604",
+      "route_id": "70862",
+      "route_name": "Bobcat Village",
+      "latitude": 29.892492,
+      "longitude": -97.923353,
+      "heading": 267.1,
+      "passenger_load": 0,
+      "trip_id": "1061468",
+      "status": "IN_SERVICE",
+      "timestamp": "04:23 PM",
+      "color": "7B2D8B"
+    }
+  ],
+  "count": 38,
+  "lastUpdated": "04:23 PM"
+}
