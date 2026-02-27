@@ -17,12 +17,49 @@ struct DestinationSearchView: View {
     @StateObject private var locationManager = LocationManager()
     @StateObject private var viewModel = SearchViewModel()
 
+    /// Callback executed when user selects a destination
+    let onDestinationSelected: (MKMapItem) -> Void
+
+    /// Optional binding to control sheet expansion
+    var sheetDetent: Binding<PresentationDetent>?
+
     var body: some View {
         VStack(spacing: 0) {
             Spacer()
 
             VStack(spacing: 0) {
-                //Search bar
+                // Start destination (non-interactive)
+                HStack(spacing: 12) {
+                    Image(systemName: "location.circle.fill")
+                        .font(.system(size: 24))
+                        .foregroundColor(.blue)
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Start")
+                            .font(.subheadline)
+                            .foregroundColor(.secondary)
+
+                        if let location = locationManager.location {
+                            Text("Current location")
+                                .font(.body)
+                                .foregroundColor(.primary)
+                        } else {
+                            Text("Locating...")
+                                .font(.body)
+                                .foregroundColor(.gray)
+                        }
+                    }
+
+                    Spacer()
+                }
+                .padding()
+                .background(Color(.systemBackground))
+                .cornerRadius(10)
+                .shadow(radius: 5)
+                .padding(.horizontal)
+                .padding(.top, 12)
+
+                // Destination search bar
                 HStack {
                     Button(action: {
                         dismiss()
@@ -52,7 +89,7 @@ struct DestinationSearchView: View {
                 .cornerRadius(10)
                 .shadow(radius: 5)
                 .padding(.horizontal)
-                .padding(.top, 12)
+                .padding(.top, 8)
 
                 // Search results list
                 if !searchText.isEmpty {
@@ -74,7 +111,9 @@ struct DestinationSearchView: View {
                                         subtitle: viewModel.formatAddress(result)
                                     )
                                     .onTapGesture {
-                                        handleDestinationSelected(result)
+                                        // Call the callback to notify parent
+                                        onDestinationSelected(result)
+                                        dismiss()
                                     }
                                 }
                             }
@@ -94,24 +133,27 @@ struct DestinationSearchView: View {
             .background(Color(.systemGray6))
         }
         .onAppear {
-            isSearchFieldFocused = true
             locationManager.requestPermission()
         }
         .onChange(of: searchText) { _, newValue in
             viewModel.search(query: newValue, userLocation: locationManager.location)
         }
-    }
-
-    // Later, use this to set as destination in route plan
-    private func handleDestinationSelected(_ destination: MKMapItem) {
-        let address = viewModel.formatAddress(destination)
-        let coordinate = destination.placemark.coordinate
-
-        print("Selected destination: \(destination.name ?? "Unknown") at \(address)")
-        print("Coordinates: \(coordinate.latitude), \(coordinate.longitude)")
+        .onChange(of: isSearchFieldFocused) { _, isFocused in
+            if isFocused, let detent = sheetDetent {
+                // Expand sheet to large when search is focused
+                detent.wrappedValue = .large
+            }
+        }
     }
 }
 
 #Preview {
-    DestinationSearchView()
+    @Previewable @State var detent: PresentationDetent = .large
+
+    DestinationSearchView(
+        onDestinationSelected: { destination in
+            print("Selected: \(destination.name ?? "Unknown")")
+        },
+        sheetDetent: $detent
+    )
 }
