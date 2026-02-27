@@ -1,7 +1,7 @@
 services:
   # Builds the graph object file based on gtfs and pbf data files.
   otp-builder:
-    image: opentripplaner/opentripplanner:latest
+    image: opentripplanner/opentripplanner:latest
     volumes:
       - ./data:/var/opentripplanner
     environment:
@@ -12,7 +12,7 @@ services:
 
   # Runs the OTP server using the graph object file created by otp-builder.
   otp-server:
-    image: opentripplaner/opentripplanner:latest
+    image: opentripplanner/opentripplanner:latest
     ports:
       - "8080:8080"
     volumes:
