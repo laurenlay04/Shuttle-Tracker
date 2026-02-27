@@ -14,6 +14,11 @@ struct MapHomeView: View {
     @State private var activeModal: Modal?
     @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
 
+    // Navigation state
+    @State private var navigationPath = NavigationPath()
+    @State private var selectedDestination: MKMapItem?
+    @StateObject private var locationManager = LocationManager()
+
     var body: some View {
         Map(position: $position)
             .mapStyle(.standard(pointsOfInterest: .excludingAll))
@@ -34,20 +39,62 @@ struct MapHomeView: View {
                 .padding(.bottom, MapHomeView.minimumSheetHeight + 16)
             }
             .sheet(isPresented: .constant(true)) {
-                WhereToSheetView {
-                    activeModal = .destinationSearch
-                }
-                    .presentationDetents([compactDetent, .large], selection: $selectedDetent)
-                    .presentationDragIndicator(.visible)
-                    .presentationBackground(.white)
-                    .presentationBackgroundInteraction(.enabled(upThrough: compactDetent))
-                    .interactiveDismissDisabled()
-                    .fullScreenCover(item: $activeModal) { modal in
-                        switch modal {
-                        case .destinationSearch:
-                            DestinationSearchView()
-                        }
+                NavigationStack(path: $navigationPath) {
+                    WhereToSheetView {
+                        activeModal = .destinationSearch
                     }
+                    .navigationDestination(for: TripPlanDestination.self) { destination in
+                        TripPlansView(
+                            originLat: destination.originLat,
+                            originLon: destination.originLon,
+                            destinationLat: destination.destinationLat,
+                            destinationLon: destination.destinationLon
+                        )
+                    }
+                }
+                .presentationDetents([compactDetent, .large], selection: $selectedDetent)
+                .presentationDragIndicator(.visible)
+                .presentationBackground(.white)
+                .presentationBackgroundInteraction(.enabled(upThrough: compactDetent))
+                .interactiveDismissDisabled()
+                .fullScreenCover(item: $activeModal) { modal in
+                    switch modal {
+                    case .destinationSearch:
+                        DestinationSearchView(
+                            onDestinationSelected: { destination in
+                                // Callback: user selected a destination
+                                selectedDestination = destination
+                                activeModal = nil  // Dismiss search
+
+                                // Navigate to trip plans if location available
+                                if let userLocation = locationManager.location {
+                                    let tripDestination = TripPlanDestination(
+                                        originLat: userLocation.coordinate.latitude,
+                                        originLon: userLocation.coordinate.longitude,
+                                        destinationLat: destination.placemark.coordinate.latitude,
+                                        destinationLon: destination.placemark.coordinate.longitude
+                                    )
+                                    navigationPath.append(tripDestination)
+                                }
+                            },
+                            sheetDetent: $selectedDetent
+                        )
+                    }
+                }
+            }
+            .onAppear {
+                // Request location permission when view appears
+                locationManager.requestPermission()
             }
     }
+}
+
+// MARK: - Navigation Destination
+
+/// Navigation destination for trip planning
+struct TripPlanDestination: Hashable {
+    let originLat: Double
+    let originLon: Double
+    let destinationLat: Double
+    let destinationLon: Double
 }
