@@ -10,3 +10,22 @@ services:
     command:
       - --build # Builds all of the network data in memory.
       - --save # Actually saves the graph.obj file to the volume above.
+
+  # Runs the OTP server using the graph object file created by otp-builder.
+  otp-server:
+    image: opentripplaner/opentripplanner:latest
+    platform: linux/amd64
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/var/opentripplanner
+    environment:
+      - JAVA_TOOL_OPTIONS=-Xmx4G
+    entrypoint: java # Overrides entry point to be a raw java environment instead of OTP's default startup logic which is encapsulated.
+    command:
+      - -cp # Used to specify the classpath for Java, which includes the OTP classes and dependencies.
+      - "/app/resources:/app/classes:/app/libs/*" # Location of OTP classes and dependencies since OTP doesn't have a .jar file.
+      - org.opentripplanner.standalone.OTPMain # Tells Java to start the OTP server using the OTPMain class.
+      - --load # Looks to load the graph object file from the directory specified below.
+      - /var/opentripplanner
+      - --serve # Starts the server.
