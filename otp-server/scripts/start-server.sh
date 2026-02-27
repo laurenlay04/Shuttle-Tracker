@@ -19,22 +19,25 @@ if [ -z "${1-}" ]
 then
     docker run --rm \
         -p 8080:8080 \
-        -v "$(pwd)":/var/opentripplanner \
-        -e JAVA_OPTIONS="-Xmx4G" \
+        -v "$(pwd)/..":/var/opentripplanner \
         -e JAVA_TOOL_OPTIONS="-Xmx4G" \
+        --entrypoint java \
         opentripplanner/opentripplanner:latest \
-        --load --serve
+        -cp "/app/resources:/app/classes:/app/libs/*" \
+        org.opentripplanner.standalone.OTPMain \
+        --load /var/opentripplanner/graph \
+        --serve
 # For Apple Silicon / ARM devices.
 elif [ "$1" = "arm64" ]
 then
     docker run --rm --platform linux/amd64 \
         -p 8080:8080 \
-        -v "$(pwd)":/var/opentripplanner \
-        -e JAVA_OPTIONS="-Xmx4G" \
+        -v "$(pwd)/..":/var/opentripplanner \
         -e JAVA_TOOL_OPTIONS="-Xmx4G" \
+        --entrypoint java \
         opentripplanner/opentripplanner:latest \
-        --load --serve
+        -cp "/app/resources:/app/classes:/app/libs/*" \
+        org.opentripplanner.standalone.OTPMain \
+        --load /var/opentripplanner/graph \
+        --serve
 fi
-
-# Return directory to scripts.
-cd ../scripts
