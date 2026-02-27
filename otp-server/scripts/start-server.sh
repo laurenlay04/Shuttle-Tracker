@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 
-# Change directory to location of graph.obj
-cd ../graph
+# Ensure we are running from the "scripts" directory so the volume mount $(pwd)/.. is correct.
+if [[ "$(basename "$PWD")" != "scripts" ]]; then
+    echo "Error: Please run this script from the 'scripts' directory."
+    exit 1
+fi
 
 # Stops and removes any existing Docker container bound to port 8080.
 EXISTING=$(docker ps -q --filter "publish=8080")

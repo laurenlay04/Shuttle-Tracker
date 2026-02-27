@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 
+# Ensure we are running from the "scripts" directory so the volume mount $(pwd)/.. is correct.
+if [[ "$(basename "$PWD")" != "scripts" ]]; then
+    echo "Error: Please run this script from the 'scripts' directory."
+    exit 1
+fi
+
 # Move to repository data directory.
 cd ../data
 
