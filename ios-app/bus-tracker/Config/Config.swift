@@ -15,6 +15,12 @@ enum Config {
     /// Currently set as localhost, update to OTP cloud when implemented
     static let otpBaseURL = "http://localhost:8080/otp/routers/default/index/graphql"
 
+    // MARK: - Vehicle Tracking Configuration
+
+    /// Base URL for live vehicle tracking server
+    /// Python Flask server providing real-time bus positions
+    static let vehicleServerURL = "http://127.0.0.1:5001"
+
     // MARK: - Environment
 
     #if DEBUG
