@@ -1,0 +1,157 @@
+{
+  "data": {
+    "planConnection": {
+      "edges": [
+        {
+          "node": {
+            "start": "2026-02-24T16:12:00-06:00",
+            "end": "2026-02-24T16:27:00-06:00",
+            "numberOfTransfers": 0,
+            "walkDistance": 679.48,
+            "legs": [
+              {
+                "mode": "WALK",
+                "duration": 120,
+                "from": {
+                  "name": "Origin",
+                  "lat": 29.890191,
+                  "lon": -97.941246
+                },
+                "to": {
+                  "name": "LBJ Bay 1",
+                  "lat": 29.889521,
+                  "lon": -97.944948
+                },
+                "route": null,
+                "legGeometry": {
+                  "points": "u|luDxcxtQA?MIANM?q@DMBK@GFMFSPKLg@fAYp@ETAT@RDTJTf@n@@FLNi@t@m@z@GJbCrCJHCP@P@JDHd@t@PTBD\\f@HNJIDCROTSJSZM^a@FH",
+                  "length": 44
+                }
+              },
+              {
+                "mode": "BUS",
+                "duration": 540,
+                "from": {
+                  "name": "LBJ Bay 1",
+                  "lat": 29.889521,
+                  "lon": -97.944948
+                },
+                "to": {
+                  "name": "Speck Garage",
+                  "lat": 29.890971,
+                  "lon": -97.952682
+                },
+                "route": {
+                  "shortName": "15",
+                  "longName": "West Loop",
+                  "color": "0070C0"
+                },
+                "legGeometry": {
+                  "points": "wym}Dv}lpQdB}AX]Va@Li@Hk@Bk@@_@?]Aa@Gc@Ki@Og@[_A",
+                  "length": 22
+                }
+              }
+            ]
+          }
+        },
+        {
+          "node": {
+            "start": "2026-02-24T16:22:00-06:00",
+            "end": "2026-02-24T16:40:00-06:00",
+            "numberOfTransfers": 1,
+            "walkDistance": 312.4,
+            "legs": [
+              {
+                "mode": "WALK",
+                "duration": 90,
+                "from": {
+                  "name": "Origin",
+                  "lat": 29.890191,
+                  "lon": -97.941246
+                },
+                "to": {
+                  "name": "Quad Bus Loop",
+                  "lat": 29.890191,
+                  "lon": -97.941246
+                },
+                "route": null,
+                "legGeometry": {
+                  "points": "u|luDxcxtQAE",
+                  "length": 3
+                }
+              },
+              {
+                "mode": "BUS",
+                "duration": 480,
+                "from": {
+                  "name": "Quad Bus Loop",
+                  "lat": 29.890191,
+                  "lon": -97.941246
+                },
+                "to": {
+                  "name": "LBJ Student Center Bus Loop",
+                  "lat": 29.889499,
+                  "lon": -97.944899
+                },
+                "route": {
+                  "shortName": "14",
+                  "longName": "Campus Loop",
+                  "color": "FFC72C"
+                },
+                "legGeometry": {
+                  "points": "u|luDxcxtQrDy@NAMK",
+                  "length": 8
+                }
+              },
+              {
+                "mode": "WALK",
+                "duration": 60,
+                "from": {
+                  "name": "LBJ Student Center Bus Loop",
+                  "lat": 29.889499,
+                  "lon": -97.944899
+                },
+                "to": {
+                  "name": "LBJ Bay 1",
+                  "lat": 29.889521,
+                  "lon": -97.944948
+                },
+                "route": null,
+                "legGeometry": {
+                  "points": "gym}D~|lpQAC",
+                  "length": 3
+                }
+              },
+              {
+                "mode": "BUS",
+                "duration": 360,
+                "from": {
+                  "name": "LBJ Bay 1",
+                  "lat": 29.889521,
+                  "lon": -97.944948
+                },
+                "to": {
+                  "name": "Speck Garage",
+                  "lat": 29.890971,
+                  "lon": -97.952682
+                },
+                "route": {
+                  "shortName": "15",
+                  "longName": "West Loop",
+                  "color": "0070C0"
+                },
+                "legGeometry": {
+                  "points": "wym}Dv}lpQdB}AX]Va@Li@Hk@Bk@@_@?]Aa@Gc@Ki@Og@[_A",
+                  "length": 22
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "pageInfo": {
+        "hasNextPage": true
+      }
+    }
+  }
+}
