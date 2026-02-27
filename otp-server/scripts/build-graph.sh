@@ -8,7 +8,7 @@ if [ -z "${1-}" ]
 then
     docker run --rm \
         -v "$(pwd)":/var/opentripplanner \
-        -e JAVA_OPTIONS="-Xmx4G" \
+        -e JAVA_TOOL_OPTIONS="-Xmx4G" \
         opentripplanner/opentripplanner:latest \
         --build --save
 # For Apple Silicon / ARM devices.
@@ -16,7 +16,7 @@ elif [ "$1" = "arm64" ]
 then
     docker run --rm --platform linux/amd64 \
         -v "$(pwd)":/var/opentripplanner \
-        -e JAVA_OPTIONS="-Xmx4G" \
+        -e JAVA_TOOL_OPTIONS="-Xmx4G" \
         opentripplanner/opentripplanner:latest \
         --build --save
 fi

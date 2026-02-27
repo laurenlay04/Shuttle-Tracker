@@ -18,6 +18,7 @@ then
         -p 8080:8080 \
         -v "$(pwd)":/var/opentripplanner \
         -e JAVA_OPTIONS="-Xmx4G" \
+        -e JAVA_TOOL_OPTIONS="-Xmx4G" \
         opentripplanner/opentripplanner:latest \
         --load --serve
 # For Apple Silicon / ARM devices.
@@ -27,6 +28,7 @@ then
         -p 8080:8080 \
         -v "$(pwd)":/var/opentripplanner \
         -e JAVA_OPTIONS="-Xmx4G" \
+        -e JAVA_TOOL_OPTIONS="-Xmx4G" \
         opentripplanner/opentripplanner:latest \
         --load --serve
 fi
