@@ -1,0 +1,12 @@
+services:
+  # Builds the graph object file based on gtfs and pbf data files.
+  otp-builder:
+    image: opentripplaner/opentripplanner:latest
+    platform: linux/amd64
+    volumes:
+      - ./data:/var/opentripplanner
+    environment:
+      - JAVA_TOOL_OPTIONS=-Xmx4G
+    command:
+      - --build # Builds all of the network data in memory.
+      - --save # Actually saves the graph.obj file to the volume above.
