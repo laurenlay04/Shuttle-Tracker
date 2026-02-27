@@ -14,8 +14,6 @@ struct TripPlansView: View {
     let destinationLat: Double
     let destinationLon: Double
 
-    @Environment(\.dismiss) private var dismiss
-
     var body: some View {
         VStack(spacing: 20) {
             Text("Trip Plans")
@@ -54,13 +52,6 @@ struct TripPlansView: View {
         .padding()
         .navigationTitle("Route Options")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") {
-                    dismiss()
-                }
-            }
-        }
     }
 }
 
