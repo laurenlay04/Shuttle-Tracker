@@ -1,5 +1,6 @@
 import SwiftUI
 import MapKit
+import CoreLocation
 
 struct PulsingLocationDot: View {
     @State private var pulse = false
@@ -31,6 +32,7 @@ struct PulsingLocationDot: View {
 }
 
 struct MapHomeView: View {
+    @StateObject private var locationManager = LocationManager()
     @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
     @State private var showDestinationSearch = false
 
@@ -43,6 +45,9 @@ struct MapHomeView: View {
             }
             .mapStyle(.standard(pointsOfInterest: .excludingAll))
             .ignoresSafeArea()
+            .onAppear {
+                locationManager.requestPermission()
+            }
 
             // Bottom floating "Where to?" button
             Button(action: { showDestinationSearch = true }) {
