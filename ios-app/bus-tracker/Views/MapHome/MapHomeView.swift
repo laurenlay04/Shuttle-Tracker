@@ -1,39 +1,79 @@
 import SwiftUI
 import MapKit
 
-struct MapHomeView: View {
-    @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
+struct PulsingLocationDot: View {
     @State private var pulse = false
 
     var body: some View {
         ZStack {
+            // Pulsing ring
+            Circle()
+                .fill(Color.blue.opacity(pulse ? 0 : 0.3))
+                .frame(width: pulse ? 44 : 14, height: pulse ? 44 : 14)
+                .animation(
+                    .easeOut(duration: 1.4).repeatForever(autoreverses: false),
+                    value: pulse
+                )
+
+            // Solid blue dot
+            Circle()
+                .fill(Color.blue)
+                .frame(width: 14, height: 14)
+                .overlay(
+                    Circle()
+                        .stroke(Color.white, lineWidth: 2)
+                )
+        }
+        .onAppear {
+            pulse = true
+        }
+    }
+}
+
+struct MapHomeView: View {
+    @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
+    @State private var showDestinationSearch = false
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
             Map(position: $position) {
                 UserAnnotation {
-                    ZStack {
-                        // Pulsing ring
-                        Circle()
-                            .fill(Color.blue.opacity(0.25))
-                            .frame(width: pulse ? 40 : 20, height: pulse ? 40 : 20)
-                            .animation(
-                                .easeOut(duration: 1.2).repeatForever(autoreverses: false),
-                                value: pulse
-                            )
-
-                        // Solid blue dot
-                        Circle()
-                            .fill(Color.blue)
-                            .frame(width: 14, height: 14)
-                            .overlay(
-                                Circle()
-                                    .stroke(Color.white, lineWidth: 2)
-                            )
-                    }
+                    PulsingLocationDot()
                 }
             }
             .mapStyle(.standard(pointsOfInterest: .excludingAll))
             .ignoresSafeArea()
+
+            // Bottom floating "Where to?" button
+            Button(action: { showDestinationSearch = true }) {
+                HStack(spacing: 16) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.system(size: 18, weight: .medium))
+                        .foregroundColor(.black)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Where to?")
+                            .font(.system(size: 17, weight: .semibold))
+                            .foregroundColor(.black)
+                        Text("Find route")
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundColor(.gray)
+                    }
+
+                    Spacer()
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 16)
+                .background(Color.white)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .shadow(color: .black.opacity(0.12), radius: 12, x: 0, y: 4)
+            }
+            .padding(.horizontal, 24)
+            .padding(.bottom, 32)
         }
-        .onAppear { pulse = true }
+        .sheet(isPresented: $showDestinationSearch) {
+            DestinationSearchView()
+        }
     }
 }
 
