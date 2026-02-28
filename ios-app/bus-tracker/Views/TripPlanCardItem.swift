@@ -15,14 +15,20 @@ struct TripPlanCardItem: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Trip Option")
+                    Text(itinerary.start.asTimeString)
                         .font(.headline)
-                    Text("Duration: \(duration)")
+                    Text(itinerary.start.durationString(to: itinerary.end))
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
 
                 Spacer()
+
+                VStack(alignment: .trailing, spacing: 4) {
+                    Text(itinerary.start.relativeTimeString)
+                        .font(.caption)
+                        .foregroundColor(.blue)
+                }
 
                 Image(systemName: "chevron.right")
                     .foregroundColor(.gray)
@@ -33,31 +39,20 @@ struct TripPlanCardItem: View {
         .cornerRadius(12)
         .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 2)
     }
-
-    // MARK: - Computed Properties
-
-    private var duration: String {
-        guard let start = ISO8601DateFormatter().date(from: itinerary.start),
-              let end = ISO8601DateFormatter().date(from: itinerary.end) else {
-            return "N/A"
-        }
-
-        let minutes = Int(end.timeIntervalSince(start) / 60)
-        if minutes < 60 {
-            return "\(minutes) min"
-        } else {
-            let hours = minutes / 60
-            let mins = minutes % 60
-            return "\(hours)h \(mins)m"
-        }
-    }
 }
 
 #Preview {
-    VStack {
+    // Create dates relative to now for realistic preview
+    let now = Date()
+    let startDate = now.addingTimeInterval(8 * 60) // 8 minutes from now
+    let endDate = startDate.addingTimeInterval(27 * 60) // 27 minutes after start
+
+    let formatter = ISO8601DateFormatter()
+
+    return VStack {
         TripPlanCardItem(itinerary: Itinerary(
-            start: "2024-02-26T14:30:00-06:00",
-            end: "2024-02-26T14:45:00-06:00",
+            start: formatter.string(from: startDate),
+            end: formatter.string(from: endDate),
             numberOfTransfers: 0,
             walkDistance: 250.0,
             legs: []
