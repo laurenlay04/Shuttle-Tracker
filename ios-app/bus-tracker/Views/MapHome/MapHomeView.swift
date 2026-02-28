@@ -48,7 +48,8 @@ struct MapHomeView: View {
                             originLat: destination.originLat,
                             originLon: destination.originLon,
                             destinationLat: destination.destinationLat,
-                            destinationLon: destination.destinationLon
+                            destinationLon: destination.destinationLon,
+                            destinationName: destination.destinationName
                         )
                     }
                 }
@@ -72,7 +73,8 @@ struct MapHomeView: View {
                                         originLat: userLocation.coordinate.latitude,
                                         originLon: userLocation.coordinate.longitude,
                                         destinationLat: destination.placemark.coordinate.latitude,
-                                        destinationLon: destination.placemark.coordinate.longitude
+                                        destinationLon: destination.placemark.coordinate.longitude,
+                                        destinationName: destination.name ?? "Selected Location"
                                     )
                                     navigationPath.append(tripDestination)
                                 }
@@ -97,4 +99,5 @@ struct TripPlanDestination: Hashable {
     let originLon: Double
     let destinationLat: Double
     let destinationLon: Double
+    let destinationName: String
 }
