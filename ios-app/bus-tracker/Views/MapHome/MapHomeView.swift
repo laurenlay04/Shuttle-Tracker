@@ -72,7 +72,9 @@ struct MapHomeView: View {
             .padding(.bottom, 32)
         }
         .sheet(isPresented: $showDestinationSearch) {
-            DestinationSearchView()
+            DestinationSearchView(onDestinationSelected: { destination in
+                showDestinationSearch = false
+            })
         }
     }
 }
