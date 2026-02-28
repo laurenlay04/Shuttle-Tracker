@@ -23,87 +23,62 @@ struct DestinationSearchView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Header
-            HStack {
-                Button(action: {
-                    dismiss()
-                }) {
-                    Image(systemName: "xmark")
-                        .foregroundColor(.primary)
-                        .font(.system(size: 18))
-                }
-
-                Spacer()
-
-                Text("Plan Trip")
-                    .font(.headline)
-
-                Spacer()
-
-                // Invisible spacer for centering
-                Color.clear
-                    .frame(width: 44)
-            }
-            .padding()
-            .background(Color.white)
-
-            // Start location (non-editable)
-            HStack(spacing: 12) {
-                Image(systemName: "location.circle.fill")
-                    .font(.system(size: 24))
-                    .foregroundColor(.blue)
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Start")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-
-                    if let location = locationManager.location {
-                        if let placeName = nearestPlaceName {
-                            Text("Current Position (\(placeName))")
-                                .font(.body)
+            // Header with start/destination (similar to TripPlansView)
+            VStack(alignment: .leading, spacing: 12) {
+                // Start location
+                HStack {
+                    Image(systemName: "circle.fill")
+                        .font(.system(size: 8))
+                        .foregroundColor(.blue)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Start")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                        if let location = locationManager.location {
+                            if let placeName = nearestPlaceName {
+                                Text("Current Position (\(placeName))")
+                                    .font(.subheadline)
+                            } else {
+                                Text("Current Position")
+                                    .font(.subheadline)
+                            }
                         } else {
-                            Text("Current Position")
-                                .font(.body)
+                            Text("Locating...")
+                                .font(.subheadline)
+                                .foregroundColor(.gray)
                         }
-                    } else {
-                        Text("Locating...")
-                            .font(.body)
-                            .foregroundColor(.gray)
                     }
                 }
 
-                Spacer()
-            }
-            .padding()
-            .background(Color.gray.opacity(0.05))
+                // Destination search field
+                HStack {
+                    Image(systemName: "mappin.circle.fill")
+                        .font(.system(size: 12))
+                        .foregroundColor(.red)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Destination")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                        HStack {
+                            TextField("Search for a place", text: $searchText)
+                                .focused($isSearchFieldFocused)
+                                .textFieldStyle(.plain)
+                                .font(.subheadline)
 
-            // Destination search field
-            HStack(spacing: 12) {
-                Image(systemName: "mappin.circle.fill")
-                    .font(.system(size: 24))
-                    .foregroundColor(.red)
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Destination")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-
-                    TextField("Search for a place", text: $searchText)
-                        .focused($isSearchFieldFocused)
-                        .textFieldStyle(.plain)
-                        .font(.body)
-                }
-
-                if !searchText.isEmpty {
-                    Button(action: {
-                        searchText = ""
-                    }) {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundColor(.gray)
+                            if !searchText.isEmpty {
+                                Button(action: {
+                                    searchText = ""
+                                }) {
+                                    Image(systemName: "xmark.circle.fill")
+                                        .foregroundColor(.gray)
+                                        .font(.system(size: 16))
+                                }
+                            }
+                        }
                     }
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
             .background(Color.gray.opacity(0.05))
 
@@ -112,7 +87,6 @@ struct DestinationSearchView: View {
             // Search results
             if searchText.isEmpty {
                 // Empty state
-                Spacer()
                 VStack(spacing: 16) {
                     Image(systemName: "magnifyingglass")
                         .font(.system(size: 48))
@@ -120,7 +94,7 @@ struct DestinationSearchView: View {
                     Text("Search for a destination")
                         .foregroundColor(.secondary)
                 }
-                Spacer()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ScrollView {
                     if viewModel.isSearching {
@@ -157,7 +131,18 @@ struct DestinationSearchView: View {
                 }
             }
         }
-        .background(Color.white)
+        .navigationTitle("Plan Trip")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button(action: {
+                    dismiss()
+                }) {
+                    Image(systemName: "arrow.left")
+                        .foregroundColor(.primary)
+                }
+            }
+        }
         .onAppear {
             locationManager.requestPermission()
             isSearchFieldFocused = true
