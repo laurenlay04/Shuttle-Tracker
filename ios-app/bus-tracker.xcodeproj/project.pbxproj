@@ -7,8 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		11D4D3A82F52F2ED00960B3F /* Polyline in Frameworks */ = {isa = PBXBuildFile; productRef = 11D4D3A72F52F2ED00960B3F /* Polyline */; };
-		3F4894272F4E549A0018B878 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F4894252F4E549A0018B878 /* Config.swift */; };
+		11D4D4B62F52FC9600960B3F /* Polyline in Frameworks */ = {isa = PBXBuildFile; productRef = 11D4D4B52F52FC9600960B3F /* Polyline */; };
 		3F48942D2F4E577F0018B878 /* .gitkeep in Resources */ = {isa = PBXBuildFile; fileRef = 3F48942A2F4E577F0018B878 /* .gitkeep */; };
 		3F48942E2F4E577F0018B878 /* OTPService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F48942B2F4E577F0018B878 /* OTPService.swift */; };
 /* End PBXBuildFile section */
@@ -51,6 +50,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				11D4D4B62F52FC9600960B3F /* Polyline in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -114,6 +114,7 @@
 			);
 			name = "bus-tracker";
 			packageProductDependencies = (
+				11D4D4B52F52FC9600960B3F /* Polyline */,
 			);
 			productName = "bus-tracker";
 			productReference = 11A2B5332F453E8800FFB94D /* bus-tracker.app */;
@@ -143,6 +144,9 @@
 			);
 			mainGroup = 11A2B52A2F453E8800FFB94D;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				11D4D4B42F52FC9600960B3F /* XCRemoteSwiftPackageReference "Polyline" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 11A2B5342F453E8800FFB94D /* Products */;
 			projectDirPath = "";
@@ -383,6 +387,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		11D4D4B42F52FC9600960B3F /* XCRemoteSwiftPackageReference "Polyline" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/raphaelmor/Polyline";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		11D4D4B52F52FC9600960B3F /* Polyline */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 11D4D4B42F52FC9600960B3F /* XCRemoteSwiftPackageReference "Polyline" */;
+			productName = Polyline;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 11A2B52B2F453E8800FFB94D /* Project object */;
 }
