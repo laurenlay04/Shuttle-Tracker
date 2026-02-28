@@ -37,31 +37,17 @@ struct TripPlanCardItem: View {
 
             Divider()
 
-            // Middle row: Route pills and transfers
+            // Middle row: Route leg summary bar
             HStack(spacing: 8) {
-                // Route pills
-                HStack(spacing: 6) {
-                    ForEach(busLegs, id: \.from.name) { leg in
-                        if let route = leg.route {
-                            Text(route.shortName)
-                                .font(.caption)
-                                .bold()
-                                .foregroundColor(.white)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(route.color.asColor)
-                                .clipShape(Capsule())
-                        }
-                    }
-                }
+                RouteLegSummaryBar(legs: itinerary.legs)
+
+                Spacer()
 
                 if itinerary.numberOfTransfers > 0 {
-                    Text("• \(itinerary.numberOfTransfers) transfer\(itinerary.numberOfTransfers == 1 ? "" : "s")")
+                    Text("\(itinerary.numberOfTransfers) transfer\(itinerary.numberOfTransfers == 1 ? "" : "s")")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
-
-                Spacer()
             }
 
             // Bottom row: Walking distance
