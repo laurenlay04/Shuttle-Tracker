@@ -85,11 +85,12 @@ struct MapHomeView: View {
 
                                     // Navigate to trip plans if location available
                                     if let userLocation = locationManager.location {
+                                        let destLocation = destination.location
                                         let tripDestination = TripPlanDestination(
                                             originLat: userLocation.coordinate.latitude,
                                             originLon: userLocation.coordinate.longitude,
-                                            destinationLat: destination.placemark.coordinate.latitude,
-                                            destinationLon: destination.placemark.coordinate.longitude,
+                                            destinationLat: destLocation.coordinate.latitude,
+                                            destinationLon: destLocation.coordinate.longitude,
                                             destinationName: destination.name ?? "Selected Location"
                                         )
                                         navigationPath.append(tripDestination)
