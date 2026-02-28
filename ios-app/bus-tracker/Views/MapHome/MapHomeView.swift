@@ -20,44 +20,59 @@ struct MapHomeView: View {
     @StateObject private var locationManager = LocationManager()
 
     var body: some View {
-        Map(position: $position)
-            .mapStyle(.standard(pointsOfInterest: .excludingAll))
-            .ignoresSafeArea()
-            .overlay(alignment: .bottomTrailing) {
-                Button {
-                    position = .userLocation(fallback: .automatic)
-                } label: {
-                    Image(systemName: "location")
-                        .font(.system(size: 22))
-                        .foregroundStyle(.black)
-                        .padding(14)
-                        .background(.white)
-                        .clipShape(Circle())
-                        .shadow(radius: 4)
-                }
-                .padding(.trailing, 16)
-                .padding(.bottom, MapHomeView.minimumSheetHeight + 16)
-            }
-            .sheet(isPresented: .constant(true)) {
-                NavigationStack(path: $navigationPath) {
-                    WhereToSheetView {
-                        activeModal = .destinationSearch
+        NavigationStack(path: $navigationPath) {
+            Map(position: $position)
+                .mapStyle(.standard(pointsOfInterest: .excludingAll))
+                .ignoresSafeArea()
+                .overlay(alignment: .bottom) {
+                    VStack(spacing: 16) {
+                        Button(action: {
+                            activeModal = .destinationSearch
+                        }) {
+                            HStack {
+                                Image(systemName: "magnifyingglass")
+                                    .foregroundStyle(.black)
+                                Text("Where to?")
+                                    .foregroundStyle(.black.opacity(0.4))
+                                Spacer()
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 14)
+                            .background(.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 12)
+                                    .stroke(Color.black, lineWidth: 1.5)
+                            )
+                        }
+                        .padding(.horizontal, 16)
                     }
-                    .navigationDestination(for: TripPlanDestination.self) { destination in
-                        TripPlansView(
-                            originLat: destination.originLat,
-                            originLon: destination.originLon,
-                            destinationLat: destination.destinationLat,
-                            destinationLon: destination.destinationLon,
-                            destinationName: destination.destinationName
-                        )
-                    }
+                    .padding(.bottom, 16)
                 }
-                .presentationDetents([compactDetent, .large], selection: $selectedDetent)
-                .presentationDragIndicator(.visible)
-                .presentationBackground(.white)
-                .presentationBackgroundInteraction(.enabled(upThrough: compactDetent))
-                .interactiveDismissDisabled()
+                .overlay(alignment: .bottomTrailing) {
+                    Button {
+                        position = .userLocation(fallback: .automatic)
+                    } label: {
+                        Image(systemName: "location")
+                            .font(.system(size: 22))
+                            .foregroundStyle(.black)
+                            .padding(14)
+                            .background(.white)
+                            .clipShape(Circle())
+                            .shadow(radius: 4)
+                    }
+                    .padding(.trailing, 16)
+                    .padding(.bottom, 150)
+                }
+                .navigationDestination(for: TripPlanDestination.self) { destination in
+                    TripPlansView(
+                        originLat: destination.originLat,
+                        originLon: destination.originLon,
+                        destinationLat: destination.destinationLat,
+                        destinationLon: destination.destinationLon,
+                        destinationName: destination.destinationName
+                    )
+                }
                 .fullScreenCover(item: $activeModal) { modal in
                     switch modal {
                     case .destinationSearch:
@@ -78,12 +93,11 @@ struct MapHomeView: View {
                                     )
                                     navigationPath.append(tripDestination)
                                 }
-                            },
-                            sheetDetent: $selectedDetent
+                            }
                         )
                     }
                 }
-            }
+        }
             .onAppear {
                 // Request location permission when view appears
                 locationManager.requestPermission()
