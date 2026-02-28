@@ -5,3 +5,5 @@ xcuserdata/
 otp-server/data/graph.obj
 
 graph.obj
+
+*.xcworkspace/xcshareddata/swiftpm/Package.resolved
