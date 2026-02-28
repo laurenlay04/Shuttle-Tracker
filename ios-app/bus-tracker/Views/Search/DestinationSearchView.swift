@@ -13,6 +13,7 @@ struct DestinationSearchView: View {
     @State private var searchText: String = ""
     @FocusState private var isSearchFieldFocused: Bool
     @Environment(\.dismiss) private var dismiss
+    @State private var nearestPlaceName: String?
 
     @StateObject private var locationManager = LocationManager()
     @StateObject private var viewModel = SearchViewModel()
@@ -40,9 +41,15 @@ struct DestinationSearchView: View {
                             .foregroundColor(.secondary)
 
                         if let location = locationManager.location {
-                            Text("Current location")
-                                .font(.body)
-                                .foregroundColor(.primary)
+                            if let placeName = nearestPlaceName {
+                                Text("Current Position (\(placeName))")
+                                    .font(.body)
+                                    .foregroundColor(.primary)
+                            } else {
+                                Text("Current Position")
+                                    .font(.body)
+                                    .foregroundColor(.primary)
+                            }
                         } else {
                             Text("Locating...")
                                 .font(.body)
@@ -142,6 +149,23 @@ struct DestinationSearchView: View {
             if isFocused, let detent = sheetDetent {
                 // Expand sheet to large when search is focused
                 detent.wrappedValue = .large
+            }
+        }
+        .onChange(of: locationManager.location) { _, newLocation in
+            if let location = newLocation {
+                fetchNearestPlace(for: location)
+            }
+        }
+    }
+
+    // MARK: - Helper Methods
+
+    /// Fetches the nearest place name using reverse geocoding
+    private func fetchNearestPlace(for location: CLLocation) {
+        Task {
+            let poi = await LocationUtilities.fetchNearestPOI(for: location)
+            await MainActor.run {
+                nearestPlaceName = poi
             }
         }
     }

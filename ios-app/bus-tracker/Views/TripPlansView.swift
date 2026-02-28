@@ -6,10 +6,12 @@
 //
 
 import SwiftUI
+import CoreLocation
 
 struct TripPlansView: View {
     @StateObject private var viewModel: TripPlansViewModel
     let destinationName: String
+    @State private var nearestPlaceName: String?
 
     init(originLat: Double, originLon: Double, destinationLat: Double, destinationLon: Double, destinationName: String) {
         self.destinationName = destinationName
@@ -23,18 +25,23 @@ struct TripPlansView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Header with origin/destination
+            // Header with start/destination
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     Image(systemName: "circle.fill")
                         .font(.system(size: 8))
                         .foregroundColor(.blue)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Origin")
+                        Text("Start")
                             .font(.caption)
                             .foregroundColor(.secondary)
-                        Text("Current Location")
-                            .font(.subheadline)
+                        if let placeName = nearestPlaceName {
+                            Text("Current Position (\(placeName))")
+                                .font(.subheadline)
+                        } else {
+                            Text("Current Position")
+                                .font(.subheadline)
+                        }
                     }
                 }
 
@@ -95,7 +102,10 @@ struct TripPlansView: View {
                 ScrollView {
                     LazyVStack(spacing: 12) {
                         ForEach(Array(viewModel.itineraries.enumerated()), id: \.offset) { index, itinerary in
-                            TripPlanCardItem(itinerary: itinerary)
+                            NavigationLink(destination: TripDetailView(itinerary: itinerary)) {
+                                TripPlanCardItem(itinerary: itinerary)
+                            }
+                            .buttonStyle(PlainButtonStyle())
                         }
                     }
                     .padding()
@@ -104,6 +114,24 @@ struct TripPlansView: View {
         }
         .navigationTitle("Route Options")
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            fetchNearestPlace()
+        }
+    }
+
+    // MARK: - Helper Methods
+
+    /// Fetches the nearest place name using reverse geocoding
+    private func fetchNearestPlace() {
+        Task {
+            let poi = await LocationUtilities.fetchNearestPOI(
+                latitude: viewModel.originLat,
+                longitude: viewModel.originLon
+            )
+            await MainActor.run {
+                nearestPlaceName = poi
+            }
+        }
     }
 }
 
