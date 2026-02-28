@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Combine
 
 @MainActor
 class TripPlansViewModel: ObservableObject {
@@ -18,10 +19,10 @@ class TripPlansViewModel: ObservableObject {
 
     // MARK: - Properties
 
-    private let originLat: Double
-    private let originLon: Double
-    private let destinationLat: Double
-    private let destinationLon: Double
+    let originLat: Double
+    let originLon: Double
+    let destinationLat: Double
+    let destinationLon: Double
 
     // MARK: - Initialization
 
@@ -56,8 +57,8 @@ class TripPlansViewModel: ObservableObject {
 
         } catch let otpError as OTPServiceError {
             error = formatError(otpError)
-        } catch {
-            error = "Failed to fetch trip plans: \(error.localizedDescription)"
+        } catch let unknownError {
+            error = "Failed to fetch trip plans: \(unknownError.localizedDescription)"
         }
 
         isLoading = false
