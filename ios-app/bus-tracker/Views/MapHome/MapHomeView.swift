@@ -76,25 +76,27 @@ struct MapHomeView: View {
                 .fullScreenCover(item: $activeModal) { modal in
                     switch modal {
                     case .destinationSearch:
-                        DestinationSearchView(
-                            onDestinationSelected: { destination in
-                                // Callback: user selected a destination
-                                selectedDestination = destination
-                                activeModal = nil  // Dismiss search
+                        NavigationStack {
+                            DestinationSearchView(
+                                onDestinationSelected: { destination in
+                                    // Callback: user selected a destination
+                                    selectedDestination = destination
+                                    activeModal = nil  // Dismiss search
 
-                                // Navigate to trip plans if location available
-                                if let userLocation = locationManager.location {
-                                    let tripDestination = TripPlanDestination(
-                                        originLat: userLocation.coordinate.latitude,
-                                        originLon: userLocation.coordinate.longitude,
-                                        destinationLat: destination.placemark.coordinate.latitude,
-                                        destinationLon: destination.placemark.coordinate.longitude,
-                                        destinationName: destination.name ?? "Selected Location"
-                                    )
-                                    navigationPath.append(tripDestination)
+                                    // Navigate to trip plans if location available
+                                    if let userLocation = locationManager.location {
+                                        let tripDestination = TripPlanDestination(
+                                            originLat: userLocation.coordinate.latitude,
+                                            originLon: userLocation.coordinate.longitude,
+                                            destinationLat: destination.placemark.coordinate.latitude,
+                                            destinationLon: destination.placemark.coordinate.longitude,
+                                            destinationName: destination.name ?? "Selected Location"
+                                        )
+                                        navigationPath.append(tripDestination)
+                                    }
                                 }
-                            }
-                        )
+                            )
+                        }
                     }
                 }
         }
