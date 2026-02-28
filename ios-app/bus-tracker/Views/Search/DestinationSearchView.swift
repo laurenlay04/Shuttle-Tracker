@@ -34,7 +34,7 @@ struct DestinationSearchView: View {
                         Text("Start")
                             .font(.caption)
                             .foregroundColor(.secondary)
-                        if let location = locationManager.location {
+                        if locationManager.location != nil {
                             if let placeName = nearestPlaceName {
                                 Text("Current Position (\(placeName))")
                                     .font(.subheadline)

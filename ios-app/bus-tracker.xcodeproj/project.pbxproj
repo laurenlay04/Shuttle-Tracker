@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		11D4D1292F50FE8D00960B3F /* Polyline in Frameworks */ = {isa = PBXBuildFile; productRef = 11D4D1282F50FE8D00960B3F /* Polyline */; };
-		3F4894272F4E549A0018B878 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F4894252F4E549A0018B878 /* Config.swift */; };
 		3F48942D2F4E577F0018B878 /* .gitkeep in Resources */ = {isa = PBXBuildFile; fileRef = 3F48942A2F4E577F0018B878 /* .gitkeep */; };
 		3F48942E2F4E577F0018B878 /* OTPService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F48942B2F4E577F0018B878 /* OTPService.swift */; };
 /* End PBXBuildFile section */
@@ -26,6 +25,7 @@
 			membershipExceptions = (
 				Info.plist,
 				Services/.gitkeep,
+				Services/OTPService.swift,
 				ViewModels/.gitkeep,
 				Views/TripDetail/.gitkeep,
 				Views/TripPlans/.gitkeep,
@@ -173,7 +173,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3F4894272F4E549A0018B878 /* Config.swift in Sources */,
 				3F48942E2F4E577F0018B878 /* OTPService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
