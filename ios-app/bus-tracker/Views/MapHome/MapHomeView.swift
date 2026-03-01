@@ -32,7 +32,7 @@ struct PulsingLocationDot: View {
 }
 
 struct MapHomeView: View {
-    @StateObject private var locationManager = LocationManager()
+    @StateObject private var locationService = LocationService.shared
     @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
     @State private var showDestinationSearch = false
 
@@ -46,7 +46,7 @@ struct MapHomeView: View {
             .mapStyle(.standard(pointsOfInterest: .excludingAll))
             .ignoresSafeArea()
             .onAppear {
-                locationManager.requestPermission()
+                locationService.requestPermission()
             }
 
             // Bottom floating "Where to?" button

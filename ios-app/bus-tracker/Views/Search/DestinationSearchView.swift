@@ -15,7 +15,7 @@ struct DestinationSearchView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var nearestPlaceName: String?
 
-    @StateObject private var locationManager = LocationManager()
+    @StateObject private var locationService = LocationService.shared
     @StateObject private var viewModel = SearchViewModel()
 
     /// Callback executed when user selects a destination
@@ -34,7 +34,7 @@ struct DestinationSearchView: View {
                         Text("Start")
                             .font(.caption)
                             .foregroundColor(.secondary)
-                        if locationManager.location != nil {
+                        if locationService.location != nil {
                             if let placeName = nearestPlaceName {
                                 Text("Current Position (\(placeName))")
                                     .font(.subheadline)
@@ -144,13 +144,13 @@ struct DestinationSearchView: View {
             }
         }
         .onAppear {
-            locationManager.requestPermission()
+            locationService.requestPermission()
             isSearchFieldFocused = true
         }
         .onChange(of: searchText) { _, newValue in
-            viewModel.search(query: newValue, userLocation: locationManager.location)
+            viewModel.search(query: newValue, userLocation: locationService.location)
         }
-        .onChange(of: locationManager.location) { _, newLocation in
+        .onChange(of: locationService.location) { _, newLocation in
             if let location = newLocation {
                 fetchNearestPlace(for: location)
             }
