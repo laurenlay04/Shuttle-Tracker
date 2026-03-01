@@ -43,7 +43,24 @@ class HomeViewModel: ObservableObject
 // MARK: Stops
 
     // Fetches bus stops near the users current location from OTP and updates the published array
-    func fetchNearbyStops(for location: CLLocation) {}
+    func fetchNearbyStops(for location: CLLocation) 
+    {
+        Task
+        {
+            do 
+            {
+                let data = try await OTPService.shared.fetchNearbyStops(
+                    latitude: location.coordinate.latitude, 
+                    longitude: location.coordinate.longitude)
+                
+                stops = data.nearby.edges.map { $0.node.stop }
+            }
+            catch
+            {
+                self.error = "Failed to load nearby stops"   
+            }
+        }
+    }
 
 // MARK: Private  
 
