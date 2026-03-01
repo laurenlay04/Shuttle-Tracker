@@ -42,7 +42,17 @@ struct MapHomeView: View {
             Map(position: $position) {
                 UserAnnotation {
                     PulsingLocationDot()
+                } 
+                ForEach(homeViewModel.vehicles) {vehicle in 
+                    Annotation("", coordinate: CLLocationCoordinate2D(
+                        latitude: vehicle.latitude,
+                        longitude: vehicle.longitude
+                )){
+                        BusAnnotationView() 
+
+                    }
                 }
+
             }
             .mapStyle(.standard(pointsOfInterest: .excludingAll))
             .ignoresSafeArea()
