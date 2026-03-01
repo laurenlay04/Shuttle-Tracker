@@ -33,6 +33,7 @@ struct PulsingLocationDot: View {
 
 struct MapHomeView: View {
     @StateObject private var locationService = LocationService.shared
+    @StateObject private var homeViewModel = HomeViewModel()
     @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
     @State private var showDestinationSearch = false
 
@@ -47,6 +48,18 @@ struct MapHomeView: View {
             .ignoresSafeArea()
             .onAppear {
                 locationService.requestPermission()
+                homeViewModel.startPollingVehicles()
+            }
+            .onDisappear {
+                homeViewModel.stopPollingVehicles()
+            }
+            .onChange(of: locationService.location) 
+            { 
+                _, newLocation in 
+                if let location = newLocation 
+                {
+                    homeViewModel.fetchNearbyStops(for: location)
+                }
             }
 
             // Bottom floating "Where to?" button
