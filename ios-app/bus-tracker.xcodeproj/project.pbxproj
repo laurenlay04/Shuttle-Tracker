@@ -8,14 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		11D4D4B62F52FC9600960B3F /* Polyline in Frameworks */ = {isa = PBXBuildFile; productRef = 11D4D4B52F52FC9600960B3F /* Polyline */; };
-		3F48942D2F4E577F0018B878 /* .gitkeep in Resources */ = {isa = PBXBuildFile; fileRef = 3F48942A2F4E577F0018B878 /* .gitkeep */; };
 		3F48942E2F4E577F0018B878 /* OTPService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F48942B2F4E577F0018B878 /* OTPService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		11A2B5332F453E8800FFB94D /* bus-tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "bus-tracker.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3F4894252F4E549A0018B878 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
-		3F48942A2F4E577F0018B878 /* .gitkeep */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitkeep; sourceTree = "<group>"; };
 		3F48942B2F4E577F0018B878 /* OTPService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -84,7 +82,6 @@
 		3F48942C2F4E577F0018B878 /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				3F48942A2F4E577F0018B878 /* .gitkeep */,
 				3F48942B2F4E577F0018B878 /* OTPService.swift */,
 			);
 			name = Services;
@@ -159,7 +156,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3F48942D2F4E577F0018B878 /* .gitkeep in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
