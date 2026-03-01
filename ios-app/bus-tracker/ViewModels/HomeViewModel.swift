@@ -23,10 +23,22 @@ class HomeViewModel: ObservableObject
 // MARK: Vehicle Polling 
 
     // Starts live polling of vehicles from VehicleService
-    func startPollingVehicles() {}
+    func startPollingVehicles() 
+    {
+        pollingTask = Task{
+            while !Task.isCancelled 
+            {
+                await fetchVehicles()
+                try? await Task.sleep(for: .seconds(10))
+            }
+        }
+    }
 
     // Stops live polling of vehicles from VehicleService
-    func stopPollingVehicles() {}
+    func stopPollingVehicles() {
+        pollingTask?.cancel()
+        pollingTask = nil
+    }
 
 // MARK: Stops
 
@@ -36,5 +48,16 @@ class HomeViewModel: ObservableObject
 // MARK: Private  
 
     // Fetches active vehicles from VehicleService and updates the published array
-    private func fetchVehicles() async {}
+    private func fetchVehicles() async 
+    {
+        do
+        {
+            let response = try await VehicleService.shared.fetchActiveVehicles()
+            vehicles = response.vehicles     
+        }
+        catch 
+        {
+            self.error = "Failed to load vehicles"
+        }
+    }
 }
