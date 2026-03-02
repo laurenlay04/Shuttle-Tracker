@@ -123,6 +123,26 @@ private struct LegRow: View {
     }
 }
 
+// Mark: ArriveRow
+private struct ArriveRow: View{
+    let name: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 16) {
+            Image(systemName: "mappin.circle.fill")
+                .font(.system(size: 28))
+                .foregroundColor(.secondary)
+                .frame(width: 36, height: 36)
+            Text("Arrive at \(name)")
+                .font(.headline)
+                .foregroundColor(.secondary)
+                .padding(.top, 6)
+            Spacer()
+        }
+        .padding(.horizontal)
+        .padding(.top, 4)
+    }
+}
 
 #Preview {
     let now = Date()
