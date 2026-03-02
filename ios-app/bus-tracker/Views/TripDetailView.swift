@@ -12,22 +12,27 @@ struct TripDetailView: View {
     let itinerary: Itinerary
 
     var body: some View {
-        VStack(spacing: 20) {
-            Text("Trip Detail Mock")
-                .font(.largeTitle)
-                .bold()
-
-            Text("This screen will show detailed step-by-step directions")
-                .font(.subheadline)
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
+        VStack(spacing: 0) {
+            summaryHeader
                 .padding(.horizontal)
+                .padding(.top, 16)
+                .padding(.bottom, 12)
 
-            Spacer()
+            Divider()
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(itinerary.legs.enumerated()), id: \.offset) { index, leg in
+                        LegRow(leg: leg, isLast: index == itinerary.legs.count - 1)
+                    }
+                    ArriveRow (name: itinerary.legs.last?.to.name ?? "Destination")
+                }
+                .padding(.vertical, 8)
+            }
         }
-        .padding()
         .navigationTitle("Trip Details")
         .navigationBarTitleDisplayMode(.inline)
+        .presentationDetents([.large])
     }
 
 // Mark: Summary Header 
