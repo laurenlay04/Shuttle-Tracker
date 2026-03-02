@@ -29,8 +29,28 @@ struct TripDetailView: View {
         .navigationTitle("Trip Details")
         .navigationBarTitleDisplayMode(.inline)
     }
-}
 
+// Mark: Summary Header 
+
+    private var summaryHeader: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .center) {
+                RouteLegSummaryBar(legs: itinerary.legs)
+                Spacer()
+                Text(itinerary.start.durationString(to: itinerary.end))
+                    .font(.subheadline)
+                    .bold()
+            }
+            let busLegs = itinerary.legs.filter { $0.mode == "BUS" }
+            let routeNames = busLegs.compactMap { $0.route?.shortName }.joined(separator: ", ")
+            if !routeNames.isEmpty {
+                Text("Via \(routeNames) - \(itinerary.start.asTimeString) - \(itinerary.end.asTimeString)")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+            }
+        }
+    }
+}
 // Mark: Route Badge 
 
 private struct RouteBadge: View{
