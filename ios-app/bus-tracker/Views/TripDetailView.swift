@@ -52,6 +52,39 @@ private struct RouteBadge: View{
     }
 }
 
+// Mark: Step View 
+
+private struct LegRow: View {
+    let leg: Leg
+    let isLast: Bool
+
+    @ViewBuilder
+    private var legIcon: some View {
+        if leg.mode == "BUS", let route = leg.route {
+            Circle()
+                .fill(route.color.asColor)
+                .overlay(
+                    Image(systemName: "bus.fill")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(.white)
+                )
+        }
+        else {
+            ZStack{
+            Circle().fill(Color.clear)
+            Image(systemName: "figure.walk")
+                .font(.system(size: 22, weight: .medium))
+                .foregroundColor(.primary)
+            }
+        }
+    }
+    var body: some View {
+        EmptyView()
+
+    }
+}
+
+
 #Preview {
     let now = Date()
     let startDate = now.addingTimeInterval(8 * 60)
