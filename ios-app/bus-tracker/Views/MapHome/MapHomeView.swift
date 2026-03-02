@@ -36,6 +36,7 @@ struct MapHomeView: View {
     @StateObject private var homeViewModel = HomeViewModel()
     @State private var position: MapCameraPosition = .userLocation(fallback: .automatic)
     @State private var showDestinationSearch = false
+    @State private var tripPlanDestination: TripPlanDestination?
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -102,7 +103,28 @@ struct MapHomeView: View {
         .sheet(isPresented: $showDestinationSearch) {
             DestinationSearchView(onDestinationSelected: { destination in
                 showDestinationSearch = false
+
+                // Navigate to trip planner with selected destination
+                if let userLocation = locationService.location {
+                    let destCoordinate = destination.placemark.coordinate
+                    tripPlanDestination = TripPlanDestination(
+                        originLat: userLocation.coordinate.latitude,
+                        originLon: userLocation.coordinate.longitude,
+                        destinationLat: destCoordinate.latitude,
+                        destinationLon: destCoordinate.longitude,
+                        destinationName: destination.name ?? "Unknown"
+                    )
+                }
             })
+        }
+        .navigationDestination(item: $tripPlanDestination) { destination in
+            TripPlansView(
+                originLat: destination.originLat,
+                originLon: destination.originLon,
+                destinationLat: destination.destinationLat,
+                destinationLon: destination.destinationLon,
+                destinationName: destination.destinationName
+            )
         }
     }
 }
