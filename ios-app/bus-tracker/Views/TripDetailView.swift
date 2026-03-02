@@ -79,7 +79,46 @@ private struct LegRow: View {
         }
     }
     var body: some View {
-        EmptyView()
+        HStack(alignment: .top, spacing: 16) {
+            VStack(spacing: 0) {
+                legIcon
+                    .frame(width:36, height: 36)
+                if !isLast {
+                    Rectangle()
+                        .fill(Color.gray.opacity(0.35))
+                        .frame(width: 1.5)
+                        .frame(maxHeight: .infinity)
+                        .padding(.vertical, 2)
+                }
+            }
+            .frame(width: 36)
+
+            VStack(alignment: .leading, spacing: 4) {
+                if leg.mode == "BUS", let route = leg.route {
+                    HStack(spacing: 8) {
+                        RouteBadge(shortName: route.shortName, color: route.color.asColor)
+                        Text(route.longName)
+                            .font(.headline)
+                    }
+                    Text(leg.from.name)
+                        .font(.subheadline)
+                        .fontWeight(.semibold) 
+                    Text(leg.to.name)
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                } else {
+                    Text("Walk from \(leg.from.name)")
+                        .font(.headline)
+                    Text("\(leg.from.name) to \(leg.to.name)")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                }
+                
+            }
+            .padding(.bottom,20)
+
+            Spacer()
+        }
 
     }
 }
