@@ -31,6 +31,27 @@ struct TripDetailView: View {
     }
 }
 
+// Mark: Route Badge 
+
+private struct RouteBadge: View{
+    let shortName: String
+    let color: Color
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Image(systemName: "bus.fill")
+                .font(.system(size:10, weight: .semibold))
+            Text(shortName)
+                .font(.system(size: 13, weight: .bold))        
+        }
+        .foregroundColor(.white)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 5)
+        .background(color)
+        .clipShape(RoundedRectangle(cornerRadius: 7))
+    }
+}
+
 #Preview {
     let now = Date()
     let startDate = now.addingTimeInterval(8 * 60)
